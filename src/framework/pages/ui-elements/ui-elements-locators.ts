@@ -10,6 +10,15 @@ const RADIO_TEST_IDS: Record<RadioValue, string> = {
 
 export type NotificationValue = 'email' | 'sms' | 'push-notifications';
 
+export type TabValue = 'overview' | 'activity' | 'settings';
+
+export type SortableColumn = 'name' | 'price';
+
+const TABLE_COLUMN_POSITIONS: Record<SortableColumn, number> = {
+  name: 1,
+  price: 3,
+};
+
 export class UiElementsLocators extends BaseLocators {
   textFieldInput() {
     return this.page.getByTestId('ui-text-field');
@@ -133,5 +142,62 @@ export class UiElementsLocators extends BaseLocators {
 
   fileUploadListSelector() {
     return '[data-testid="ui-file-upload-list"]';
+  }
+
+  accordionHeader(index: number) {
+    return this.page.getByTestId(`ui-accordion-header-${index}`);
+  }
+
+  accordionHeaders() {
+    return this.page.get('[data-testid^="ui-accordion-header-"]');
+  }
+
+  /** Panels are only rendered while expanded; omit the index to match any panel. */
+  accordionContentSelector(index?: number) {
+    return index === undefined
+      ? '[data-testid^="ui-accordion-content-"]'
+      : `[data-testid="ui-accordion-content-${index}"]`;
+  }
+
+  tab(value: TabValue) {
+    return this.page.getByTestId(`ui-tab-${value}`);
+  }
+
+  tabs() {
+    return this.page.get('[role="tablist"] > [role="tab"]');
+  }
+
+  tabsOutput() {
+    return this.page.getByTestId('ui-tabs-output');
+  }
+
+  tableSortButton(column: SortableColumn) {
+    return this.page.getByTestId(`ui-data-table-sort-${column}`);
+  }
+
+  tableHeader(column: SortableColumn) {
+    return this.page.get(`th:has([data-testid="ui-data-table-sort-${column}"])`);
+  }
+
+  tableColumnCells(column: SortableColumn) {
+    return this.page.get(
+      `[data-testid^="ui-data-table-row-"] > td:nth-child(${TABLE_COLUMN_POSITIONS[column]})`,
+    );
+  }
+
+  paginationPreviousButton() {
+    return this.page.getByTestId('ui-pagination-prev-button');
+  }
+
+  paginationNextButton() {
+    return this.page.getByTestId('ui-pagination-next-button');
+  }
+
+  paginationPage(page: number) {
+    return this.page.getByTestId(`ui-pagination-page-${page}`);
+  }
+
+  paginationOutput() {
+    return this.page.getByTestId('ui-pagination-output');
   }
 }

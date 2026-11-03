@@ -189,10 +189,10 @@ Covers TC-UIE-10..23 from `docs/test-plan.md`. No dependency on Phases 5–6; ca
 
 **Batch 7b — complex components** (TC-UIE-15..18)
 
-1. [ ] Locators: `accordionHeader(i)` / `accordionContent(i)`, `tab(name)` + `tabsOutput`, `tableSortButton(column)`, `tableColumnCells(column)`, `tableHeader(column)` (for `aria-sort`), `paginationPrev/Next/Page(n)/Output`
-2. [ ] Actor: `toggleAccordion(i)`, `selectTab(name)`, `sortTableBy(column)`, `nextPage()` / `previousPage()` / `goToPage(n)`
-3. [ ] Validator: `onlyAccordionPanelOpen(i | null)`, `tabSelected(name)` (output copy + `aria-selected`), `tableColumnSorted(column, direction)` (compares cell order against a locally sorted copy — price parsed from `$<n>`), `paginationShows(page, total)`, `paginationButtonsEnabled(prev, next)`
-4. [ ] Coordinator + 4–6 tests
+1. [x] Locators: `accordionHeader(i)` / `accordionContent(i)`, `tab(name)` + `tabsOutput`, `tableSortButton(column)`, `tableColumnCells(column)`, `tableHeader(column)` (for `aria-sort`), `paginationPrev/Next/Page(n)/Output`
+2. [x] Actor: `toggleAccordion(i)`, `selectTab(name)`, `sortTableBy(column)`, `nextPage()` / `previousPage()` / `goToPage(n)`
+3. [x] Validator: `onlyAccordionPanelOpen(i | null)`, `tabSelected(name)` (output copy + `aria-selected`), `tableColumnSorted(column, direction)` (compares cell order against a locally sorted copy — price parsed from `$<n>`), `paginationShows(page, total)`, `paginationButtonsEnabled(prev, next)`
+4. [x] Coordinator + 4–6 tests
 
 **Batch 7c — advanced elements** (TC-UIE-19..23)
 
@@ -219,4 +219,4 @@ Covers TC-UIE-10..23 from `docs/test-plan.md`. No dependency on Phases 5–6; ca
 - Phase 3: complete (2026-10-09) — selection controls (dropdown/slider/toggle/date picker) + composite widgets (text area/file upload) implemented and verified against the live DOM; `ui-elements.cy.ts` covers TC-UIE-04..09 (17 tests total in spec, 18 with smoke, all green); color picker/time picker absent from the page, range input = slider (recorded in site-notes + test-plan). New actions: `set-value`, `attach-file`, `clear-field`, `element-exists`; `setChecked` gained `{ force: true }` for the CSS-hidden switch
 - Phase 4: complete (2026-10-09) — forms stack (`src/framework/pages/forms/`, 5 files, 31 verify methods) + `form.cy.ts` covering TC-FRM-01..08 (8 tests); 32 observed messages probed and recorded in site-notes; full suite 26/26 green
 - Phases 5–6: pending
-- Phase 7: in progress — remaining UI Elements blocks (TC-UIE-10..23) probed against the live DOM; site-notes UI Elements section rewritten from the probe. Batch 7a done (2026-11-03): TC-UIE-10..14, 8 new tests (`ui-elements.cy.ts` 25 passing); new action `read-texts`
+- Phase 7: in progress — remaining UI Elements blocks (TC-UIE-10..23) probed against the live DOM; site-notes UI Elements section rewritten from the probe. Batch 7a done (2026-11-03): TC-UIE-10..14, 8 new tests (`ui-elements.cy.ts` 25 passing); new action `read-texts`. Batch 7b done (2026-11-03): TC-UIE-15..18, 7 new tests (`ui-elements.cy.ts` 32 passing, full suite 41/41); new action `read-attributes`

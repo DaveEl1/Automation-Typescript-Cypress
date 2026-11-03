@@ -2,6 +2,7 @@ import { BaseCoordinator } from '../../base/base-coordinator';
 import type { ValidationResult } from '../../base/validation-result';
 import {
   COUNTRY_OPTIONS,
+  PAGINATION_PAGE_COUNT,
   RADIO_OPTIONS,
   UPLOAD_FIXTURE_PATH,
   UiElementsActor,
@@ -9,6 +10,7 @@ import {
   type DepartmentOption,
   type NotificationOption,
   type RadioOption,
+  type TabOption,
 } from './ui-elements-actor';
 import type { UiElementsPage } from './ui-elements-page';
 import { UiElementsValidator } from './ui-elements-validator';
@@ -228,6 +230,67 @@ export class UiElementsCoordinator extends BaseCoordinator<UiElementsPage> {
     this.expectValid(this.validator.fileListShows(fileNameOf(filePath)));
     this.actor.clearUploadedFiles();
     this.expectValid(this.validator.fileListCleared());
+  }
+
+  verifyAccordionKeepsSinglePanelOpen(panels: readonly number[] = [1, 2]): void {
+    this.open();
+    this.expectValid(this.validator.accordionOpenPanelIs(0));
+    for (const panel of panels) {
+      this.actor.toggleAccordionPanel(panel);
+      this.expectValid(this.validator.accordionOpenPanelIs(panel));
+    }
+  }
+
+  verifyAccordionCollapsesOpenPanel(panel = 0): void {
+    this.open();
+    this.expectValid(this.validator.accordionOpenPanelIs(panel));
+    this.actor.toggleAccordionPanel(panel);
+    this.expectValid(this.validator.accordionOpenPanelIs(null));
+  }
+
+  verifyTabsShowSelectedContent(
+    tabs: readonly TabOption[] = ['activity', 'settings', 'overview'],
+  ): void {
+    this.open();
+    this.expectValid(this.validator.tabSelected('overview'));
+    for (const tab of tabs) {
+      this.actor.selectTab(tab);
+      this.expectValid(this.validator.tabSelected(tab));
+    }
+  }
+
+  verifyTableSortsByNameBothWays(): void {
+    this.open();
+    this.expectValid(this.validator.tableSortedBy('name', 'ascending'));
+    this.actor.sortTableBy('name');
+    this.expectValid(this.validator.tableSortedBy('name', 'descending'));
+  }
+
+  verifyTableSortsByPriceBothWays(): void {
+    this.open();
+    this.actor.sortTableBy('price');
+    this.expectValid(this.validator.tableSortedBy('price', 'ascending'));
+    this.actor.sortTableBy('price');
+    this.expectValid(this.validator.tableSortedBy('price', 'descending'));
+  }
+
+  verifyPaginationStepsForwardAndBack(): void {
+    this.open();
+    this.expectValid(this.validator.paginationShowsPage(1));
+    this.actor.goToNextPage();
+    this.expectValid(this.validator.paginationShowsPage(2));
+    this.expectValid(this.validator.paginationButtonsEnabled(true, true));
+    this.actor.goToPreviousPage();
+    this.expectValid(this.validator.paginationShowsPage(1));
+  }
+
+  verifyPaginationDisablesButtonsAtBoundaries(lastPage = PAGINATION_PAGE_COUNT): void {
+    this.open();
+    this.expectValid(this.validator.paginationShowsPage(1));
+    this.expectValid(this.validator.paginationButtonsEnabled(false, true));
+    this.actor.goToPage(lastPage);
+    this.expectValid(this.validator.paginationShowsPage(lastPage));
+    this.expectValid(this.validator.paginationButtonsEnabled(true, false));
   }
 
   private expectValid(result: Cypress.Chainable<ValidationResult>): void {

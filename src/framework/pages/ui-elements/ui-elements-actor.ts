@@ -6,7 +6,7 @@ import { selectOption } from '../../base/actions/select';
 import { setValue } from '../../base/actions/set-value';
 import { setChecked } from '../../base/actions/toggle';
 import { typeText } from '../../base/actions/type-text';
-import type { UiElementsLocators } from './ui-elements-locators';
+import type { SortableColumn, UiElementsLocators } from './ui-elements-locators';
 
 export const RADIO_OPTIONS = ['monthly', 'quarterly', 'annual'] as const;
 export type RadioOption = (typeof RADIO_OPTIONS)[number];
@@ -39,6 +39,11 @@ export const DEPARTMENT_OPTIONS = [
 export type DepartmentOption = (typeof DEPARTMENT_OPTIONS)[number];
 
 export const UPLOAD_FIXTURE_PATH = 'cypress/fixtures/upload-note.txt';
+
+export const TAB_OPTIONS = ['overview', 'activity', 'settings'] as const;
+export type TabOption = (typeof TAB_OPTIONS)[number];
+
+export const PAGINATION_PAGE_COUNT = 7;
 
 export class UiElementsActor extends BaseActor<UiElementsLocators> {
   typeIntoTextField(text: string): void {
@@ -125,5 +130,29 @@ export class UiElementsActor extends BaseActor<UiElementsLocators> {
 
   clearUploadedFiles(): void {
     click(this.locators.fileUploadClearButton());
+  }
+
+  toggleAccordionPanel(index: number): void {
+    click(this.locators.accordionHeader(index));
+  }
+
+  selectTab(tab: TabOption): void {
+    click(this.locators.tab(tab));
+  }
+
+  sortTableBy(column: SortableColumn): void {
+    click(this.locators.tableSortButton(column));
+  }
+
+  goToNextPage(): void {
+    click(this.locators.paginationNextButton());
+  }
+
+  goToPreviousPage(): void {
+    click(this.locators.paginationPreviousButton());
+  }
+
+  goToPage(page: number): void {
+    click(this.locators.paginationPage(page));
   }
 }

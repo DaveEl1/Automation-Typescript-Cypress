@@ -2,24 +2,48 @@ import type { Element } from '../../base/i-page';
 import { BaseValidator } from '../../base/base-validator';
 import { elementExists } from '../../base/actions/element-exists';
 import { getAttribute } from '../../base/actions/get-attribute';
+import { readAttributes } from '../../base/actions/read-attributes';
 import { readText } from '../../base/actions/read-text';
 import { readTexts } from '../../base/actions/read-texts';
 import { ValidationResult } from '../../base/validation-result';
 import {
   DEPARTMENT_OPTIONS,
   NOTIFICATION_LABELS,
+  PAGINATION_PAGE_COUNT,
   RADIO_LABELS,
+  TAB_OPTIONS,
   type CountryOption,
   type DepartmentOption,
   type NotificationOption,
   type RadioOption,
+  type TabOption,
 } from './ui-elements-actor';
-import type { UiElementsLocators } from './ui-elements-locators';
+import type { SortableColumn, UiElementsLocators } from './ui-elements-locators';
+
+export type SortDirection = 'ascending' | 'descending';
 
 const OUTPUT_PREFIX = 'Output: ';
 const SELECTED_PREFIX = 'Selected: ';
 const NOTHING_SELECTED = 'Nothing selected';
 const FILE_CLEAR_BUTTON_LABEL = 'Clear files';
+
+const TAB_CONTENT: Record<TabOption, string> = {
+  overview: 'A high-level summary of the dashboard.',
+  activity: 'Recent activity: login, file upload, settings change.',
+  settings: 'Configure your preferences here.',
+};
+
+function sortTableCells(
+  column: SortableColumn,
+  cells: readonly string[],
+  direction: SortDirection,
+): string[] {
+  const price = (cell: string) => Number(cell.replace(/[^0-9.]/g, ''));
+  const ascending = [...cells].sort((a, b) =>
+    column === 'price' ? price(a) - price(b) : a.localeCompare(b),
+  );
+  return direction === 'ascending' ? ascending : ascending.reverse();
+}
 
 export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
   textFieldOutputMatches(expected: string): Cypress.Chainable<ValidationResult> {
@@ -185,6 +209,81 @@ export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
         : ValidationResult.fail(
             `clear button label is "${text}", expected "${FILE_CLEAR_BUTTON_LABEL}"`,
           ),
+    );
+  }
+
+  /** Pass null to expect every panel collapsed. */
+  accordionOpenPanelIs(index: number | null): Cypress.Chainable<ValidationResult> {
+    const expectedPanel = index === null ? 'no panel' : `only panel ${index}`;
+    return readAttributes(this.locators.accordionHeaders(), 'aria-expanded').then((expanded) => {
+      const expectedExpanded = expanded.map((_, i) => String(i === index));
+      return elementExists(this.locators.accordionContentSelector(index ?? undefined)).then(
+        (panelShown) =>
+          expanded.join() === expectedExpanded.join() && panelShown === (index !== null)
+            ? ValidationResult.ok(`accordion has ${expectedPanel} expanded`)
+            : ValidationResult.fail(
+                `accordion aria-expanded is [${expanded.join(', ')}] with panel content ${panelShown ? 'shown' : 'absent'}, expected ${expectedPanel} expanded`,
+              ),
+      );
+    });
+  }
+
+  tabSelected(tab: TabOption): Cypress.Chainable<ValidationResult> {
+    const expectedSelected = TAB_OPTIONS.map((option) => String(option === tab));
+    return readText(this.locators.tabsOutput()).then((text) =>
+      readAttributes(this.locators.tabs(), 'aria-selected').then((selected) =>
+        text === TAB_CONTENT[tab] && selected.join() === expectedSelected.join()
+          ? ValidationResult.ok(`"${tab}" tab is selected and shows its content`)
+          : ValidationResult.fail(
+              `tabs aria-selected is [${selected.join(', ')}] with output "${text}", expected "${tab}" selected showing "${TAB_CONTENT[tab]}"`,
+            ),
+      ),
+    );
+  }
+
+  tableSortedBy(
+    column: SortableColumn,
+    direction: SortDirection,
+  ): Cypress.Chainable<ValidationResult> {
+    return readTexts(this.locators.tableColumnCells(column)).then((cells) =>
+      getAttribute(this.locators.tableHeader(column), 'aria-sort').then((ariaSort) => {
+        const expected = sortTableCells(column, cells, direction);
+        return cells.join() === expected.join() && ariaSort === direction
+          ? ValidationResult.ok(`table is sorted by ${column} ${direction}`)
+          : ValidationResult.fail(
+              `${column} column is [${cells.join(', ')}] with aria-sort "${ariaSort}", expected [${expected.join(', ')}] with aria-sort "${direction}"`,
+            );
+      }),
+    );
+  }
+
+  paginationShowsPage(page: number): Cypress.Chainable<ValidationResult> {
+    const expected = `Page ${page} of ${PAGINATION_PAGE_COUNT}`;
+    return readText(this.locators.paginationOutput()).then((text) =>
+      getAttribute(this.locators.paginationPage(page), 'class').then((className) => {
+        const isActive = (className ?? '').split(' ').includes('active');
+        return text === expected && isActive
+          ? ValidationResult.ok(`pagination shows "${expected}" with page ${page} active`)
+          : ValidationResult.fail(
+              `pagination shows "${text}" (page ${page} button ${isActive ? 'active' : 'not active'}), expected "${expected}" with page ${page} active`,
+            );
+      }),
+    );
+  }
+
+  paginationButtonsEnabled(previous: boolean, next: boolean): Cypress.Chainable<ValidationResult> {
+    const describe = (enabled: boolean) => (enabled ? 'enabled' : 'disabled');
+    return getAttribute(this.locators.paginationPreviousButton(), 'disabled').then(
+      (previousDisabled) =>
+        getAttribute(this.locators.paginationNextButton(), 'disabled').then((nextDisabled) => {
+          const actualPrevious = previousDisabled === null;
+          const actualNext = nextDisabled === null;
+          return actualPrevious === previous && actualNext === next
+            ? ValidationResult.ok(`Previous is ${describe(previous)} and Next is ${describe(next)}`)
+            : ValidationResult.fail(
+                `Previous is ${describe(actualPrevious)} and Next is ${describe(actualNext)}, expected ${describe(previous)} / ${describe(next)}`,
+              );
+        }),
     );
   }
 

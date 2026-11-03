@@ -91,12 +91,12 @@ The 13 blocks with no coverage after Phase 3, plus the untested Show/Hide button
 
 **7b — Complex components**
 
-| ID        | Block      | Steps                                                | Expected                                                                                                   | Status  |
-| --------- | ---------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------- |
-| TC-UIE-15 | Accordion  | Check default; expand header 1; click header 1 again | Panel 0 open by default; only panel 1 open (single-open); then all collapsed (`aria-expanded`, panel gone) | pending |
-| TC-UIE-16 | Tabs       | Click Activity, Settings, Overview in turn           | `ui-tabs-output` shows that tab's copy; `aria-selected=true` only on the clicked tab                       | pending |
-| TC-UIE-17 | Data table | Check default; click Name; click Price twice         | Name A→Z by default, then Z→A; Price low→high, then high→low; `aria-sort` follows the active column        | pending |
-| TC-UIE-18 | Pagination | Check page 1; Next; jump to page 7; Previous         | `Page 1 of 7` + Prev disabled; `Page 2 of 7`; `Page 7 of 7` + Next disabled; `Page 6 of 7`                 | pending |
+| ID        | Block      | Steps                                                | Expected                                                                                                   | Status          |
+| --------- | ---------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------- |
+| TC-UIE-15 | Accordion  | Check default; expand header 1; click header 1 again | Panel 0 open by default; only panel 1 open (single-open); then all collapsed (`aria-expanded`, panel gone) | done 2026-11-03 |
+| TC-UIE-16 | Tabs       | Click Activity, Settings, Overview in turn           | `ui-tabs-output` shows that tab's copy; `aria-selected=true` only on the clicked tab                       | done 2026-11-03 |
+| TC-UIE-17 | Data table | Check default; click Name; click Price twice         | Name A→Z by default, then Z→A; Price low→high, then high→low; `aria-sort` follows the active column        | done 2026-11-03 |
+| TC-UIE-18 | Pagination | Check page 1; Next; jump to page 7; Previous         | `Page 1 of 7` + Prev disabled; `Page 2 of 7`; `Page 7 of 7` + Next disabled; `Page 6 of 7`                 | done 2026-11-03 |
 
 **7c — Advanced elements**
 

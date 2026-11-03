@@ -112,4 +112,32 @@ describe('UI Elements', () => {
   it('Should remove the file listing When the clear button is clicked', () => {
     coordinator.verifyUploadedFileListClears();
   });
+
+  it('Should keep only the clicked panel expanded When opening accordion panels in turn', () => {
+    coordinator.verifyAccordionKeepsSinglePanelOpen();
+  });
+
+  it('Should collapse every panel When the open accordion header is clicked again', () => {
+    coordinator.verifyAccordionCollapsesOpenPanel();
+  });
+
+  it('Should show the clicked tab content and mark it selected When switching between tabs', () => {
+    coordinator.verifyTabsShowSelectedContent();
+  });
+
+  it('Should sort names A to Z by default then Z to A When the Name header is clicked', () => {
+    coordinator.verifyTableSortsByNameBothWays();
+  });
+
+  it('Should sort prices low to high then high to low When the Price header is clicked twice', () => {
+    coordinator.verifyTableSortsByPriceBothWays();
+  });
+
+  it('Should move to page 2 and back When clicking Next then Previous', () => {
+    coordinator.verifyPaginationStepsForwardAndBack();
+  });
+
+  it('Should disable Previous on the first page and Next on the last When paging to the boundaries', () => {
+    coordinator.verifyPaginationDisablesButtonsAtBoundaries();
+  });
 });
