@@ -148,16 +148,16 @@ Validation-focused; all forms are `novalidate`, so expected messages must be cap
 
 ## Phase 5 — Products CRUD (`pages/products/`)
 
-1. [ ] `products-locators.ts`, `products-page.ts` (visit `/products`), `products-actor.ts`, `products-validator.ts`, `products-coordinator.ts`
+1. [x] `products-locators.ts`, `products-page.ts` (visit `/products`), `products-actor.ts`, `products-validator.ts`, `products-coordinator.ts`
    - Row-scoped actions (Edit/Delete) take the row as a parameter — keep them in actor files, not specs
-2. [ ] `cypress/e2e/product.cy.ts`:
-   - [ ] TC-PRD-01 Add product (valid): fill five fields → new row appears with entered values
-   - [ ] TC-PRD-02 Add product (empty) → validation messages, no row added
-   - [ ] TC-PRD-03 Edit product: pre-filled fields, change one value, save → row updated
-   - [ ] TC-PRD-04 Delete product: confirm dialog if present → row removed, count decreases by 1
-   - [ ] TC-PRD-05 Simulate API errors: add/edit/delete show error state with retry; recovers on retry
+2. [x] `cypress/e2e/product.cy.ts`:
+   - [x] TC-PRD-01 Add product (valid): fill five fields → new row appears with entered values
+   - [x] TC-PRD-02 Add product (empty) → validation messages, no row added
+   - [x] TC-PRD-03 Edit product: pre-filled fields, change one value, save → row updated
+   - [x] TC-PRD-04 Delete product: confirm dialog if present → row removed, count decreases by 1
+   - [x] TC-PRD-05 Simulate API errors: add/edit/delete show error state with retry; recovers on retry
 
-**Verify:** `npx cypress run --spec cypress/e2e/product.cy.ts` green.
+**Verify:** `npx cypress run --spec cypress/e2e/product.cy.ts` green. Done 2026-11-03: 14 passing (TC-PRD-01..05; several TCs split into more than one test), full suite 63/63. Row-scoped Edit/Delete are located by the row's Name cell. TC-PRD-05's delete path forces the error toggle because the confirm dialog's overlay covers it (keyboard-reachable — no focus trap).
 
 ## Phase 6 — Home & navigation
 
@@ -219,5 +219,6 @@ Covers TC-UIE-10..23 from `docs/test-plan.md`. No dependency on Phases 5–6; ca
 - Phase 2: complete (2026-10-08) — UI Elements basic-elements stack + `ui-elements.cy.ts` green (TC-UIE-01/02/03); stopping for review before Phase 3
 - Phase 3: complete (2026-10-09) — selection controls (dropdown/slider/toggle/date picker) + composite widgets (text area/file upload) implemented and verified against the live DOM; `ui-elements.cy.ts` covers TC-UIE-04..09 (17 tests total in spec, 18 with smoke, all green); color picker/time picker absent from the page, range input = slider (recorded in site-notes + test-plan). New actions: `set-value`, `attach-file`, `clear-field`, `element-exists`; `setChecked` gained `{ force: true }` for the CSS-hidden switch
 - Phase 4: complete (2026-10-09) — forms stack (`src/framework/pages/forms/`, 5 files, 31 verify methods) + `form.cy.ts` covering TC-FRM-01..08 (8 tests); 32 observed messages probed and recorded in site-notes; full suite 26/26 green
-- Phases 5–6: pending
+- Phase 5: complete (2026-11-03) — products stack (`src/framework/pages/products/`, 5 files) + `product.cy.ts` covering TC-PRD-01..05 (14 tests); Products site-notes rewritten from a live probe; full suite 63/63 green
+- Phase 6: pending
 - Phase 7: complete (2026-11-03) — remaining UI Elements blocks (TC-UIE-10..23) probed against the live DOM; site-notes UI Elements section rewritten from the probe. Batch 7a done (2026-11-03): TC-UIE-10..14, 8 new tests (`ui-elements.cy.ts` 25 passing); new action `read-texts`. Batch 7b done (2026-11-03): TC-UIE-15..18, 7 new tests (`ui-elements.cy.ts` 32 passing, full suite 41/41); new action `read-attributes`. Batch 7c done (2026-11-03): TC-UIE-19..23, 8 new tests (`ui-elements.cy.ts` 40 passing, full suite 49/49); new actions `hover`, `focus`, `press-key`, `click` position, `waitForText` / `waitForAbsent`

@@ -24,18 +24,14 @@ Nav buttons — each has a `data-testid`:
 
 ## Products (`/products`)
 
-**Most controls have `data-testid`s.**
+**Every control has a `data-testid`; rows and validation messages do not.** Re-probed against the live DOM 2026-11-03. Data lives in an in-memory mock API (no network requests, nothing in storage), so a page reload restores the four seed products — each test starts clean. Every mock call (load, add, save, delete) takes **~400 ms**.
 
-- Toolbar: checkbox inside `label.error-toggle`, label "Simulate API errors" (no id). Toggles mock API failures; home copy promises loading/error states with retry.
-- Status banner: `[data-testid=products-status-loading]` while loading, `[data-testid=products-status-error]` on error with a `[data-testid=retry-load-products]` retry button.
-- Add-product form (`form.product-form[data-testid=product-form]`, **`novalidate`** — validation is app-side):
-  - `[data-testid=product-name]` (text, placeholder "Wireless Mouse")
-  - `[data-testid=product-sku]` (text, placeholder "WM-001")
-  - `[data-testid=product-category]` (text, placeholder "General")
-  - `[data-testid=product-price]` (number, placeholder "24.99")
-  - `[data-testid=product-stock]` (number, placeholder "120")
-  - Buttons: `[data-testid=product-cancel]` "Cancel", `[data-testid=product-submit]` "Add product" (`type=submit`)
-- Product table (`table.product-table[data-testid=product-table]`), seeded with 4 rows — Name / SKU / Category / Price / Stock + per-row actions in `td.row-actions`:
+- Toolbar: `input[type=checkbox][data-testid=simulate-errors-toggle]` inside `label.error-toggle` "Simulate API errors".
+- Status banners: `[data-testid=products-status-loading]` "Loading products…" while loading; `[data-testid=products-status-error]` "Simulated API failure. Disable "Simulate API errors" and try again." with `button[data-testid=retry-load-products]` "Try again". The table is **not rendered** while either banner shows.
+- Add/edit form (`form[data-testid=product-form]`, **`novalidate`**, heading `h2` "Add a product"):
+  - `#product-name[data-testid=product-name]` (text), `#product-sku` (text), `#product-category` (text, optional), `#product-price` (number), `#product-stock` (number) — each `data-testid` matches its id
+  - Buttons: `[data-testid=product-cancel]` "Cancel", `[data-testid=product-submit]` "Add product" (`type=submit`); submit is **disabled while saving**
+- Product table (`table[data-testid=product-table]` inside `div[role=region][aria-label="Product list"]`), seeded with 4 rows — Name / SKU / Category / Price / Stock + actions cell `td.row-actions`. **Rows have no test id**; the Edit/Delete buttons do: `edit-product-<id>` / `delete-product-<id>` (seed ids `seed-1`..`seed-4`, new products get a UUID), so locate a row by its Name cell and the buttons within it.
 
 | Name                | SKU    | Category    | Price  | Stock        |
 | ------------------- | ------ | ----------- | ------ | ------------ |
@@ -44,9 +40,23 @@ Nav buttons — each has a `data-testid`:
 | USB-C Cable (2 m)   | UC-2M  | Cables      | $12.00 | 300          |
 | Laptop Stand        | LS-100 | Furniture   | $45.00 | Out of stock |
 
-- Each row has `Edit` and `Delete` buttons (no ids — locate by role + name within the row).
-- Empty state: `[data-testid=products-empty]` shown when no products exist.
-- Confirm dialog (delete): `[data-testid=confirm-dialog]` with `[data-testid=confirm-title]`, `[data-testid=confirm-message]`, `[data-testid=confirm-action]` (confirm), `[data-testid=confirm-cancel]`, and `[data-testid=confirm-error]`.
+- Rendering: price as `$<n.nn>`; stock `0` as a "Out of stock" badge; a blank category is stored as **"General"**. New products are appended at the end.
+- Empty state: `p[data-testid=products-empty]` "No products yet — Add your first product to get started." once every row is deleted (the table is not rendered).
+
+### Observed behavior
+
+- **Validation** (on submit, client-side, no save): messages render as `#product-<field>-error` (no test id), linked by `aria-describedby`, with `aria-invalid=true` on the input. Category has no rule.
+  - Name empty → "Name is required." · SKU empty → "SKU is required."
+  - Price empty, zero or negative → "Price must be a number greater than zero."
+  - Stock empty, negative or fractional (`1.5`) → "Stock must be a whole number of zero or more."
+  - Duplicate SKU → "A product with this SKU already exists." under SKU (checked on save, after the ~400 ms call)
+- **Add**: the row is appended after the save. The form **keeps its values** after a successful add (it is not reset) — only edit-save and Cancel reset it.
+- **Edit**: Edit pre-fills the form (price shown unformatted, e.g. `89.5`), heading becomes "Edit <name>" and submit "Save changes". Save updates the row in place, then the form returns to "Add a product" with empty fields. Cancel discards changes and resets the form the same way.
+- **Delete**: opens `div.modal-overlay > [data-testid=confirm-dialog][role=dialog][aria-modal=true]` — title `confirm-title` "Delete product", message `confirm-message` `Are you sure you want to delete "<name>" (<sku>)? This cannot be undone.`, buttons `confirm-cancel` "Cancel" (focused on open) and `confirm-action` "Delete product" (disabled during the call). Escape also cancels. On success the dialog closes and the row is gone.
+- **Simulate API errors**:
+  - Turning it **on** immediately reloads the list, which fails → error banner, table hidden. "Try again" while still on fails again. Turning it **off does not reload** — the user must click "Try again".
+  - Add/Save while on → `p.form-error[role=alert]` (no test id) inside the form with the same message; nothing is saved, the form keeps its values (and stays in edit mode for an edit). That error **stays visible after recovery** until the next submit.
+  - Delete while on → `[data-testid=confirm-error]` inside the dialog with the same message; the dialog stays open. The overlay covers the toggle, so a mouse user can only reach this state by turning errors on before the dialog opens — which hides the table and its Delete buttons. The dialog does **not trap focus**, so a keyboard user can Tab to the toggle; tests use a forced check to stand in for that.
 
 ## Forms (`/forms`)
 
@@ -135,7 +145,7 @@ Observed messages (probed empirically 2026-10-09; every form is `novalidate` and
 
 - **Nav bar**: `data-testid` on every button (`site-brand`, `nav-home`, `nav-products`, `nav-forms`, `nav-ui-elements`).
 - **Home**: `data-testid=home-browse-products` on the CTA button.
-- **Products**: `data-testid` on all form fields, buttons, table, status banners, and confirm dialog.
+- **Products**: `data-testid` on all form fields, buttons, table, status banners, row Edit/Delete buttons and confirm dialog; rows, field validation messages and the form API error have none (row by Name cell, `#product-<field>-error`, `[role=alert]` in the form).
 - **UI Elements**: `data-testid` on most controls and output boxes.
 - **Forms**: `data-testid` on all form fields, buttons, and result boxes.
 - All forms are `novalidate`: expect app-rendered validation messages (exact text captured per test case as implemented; see the observed-behavior notes above each section).

@@ -60,13 +60,13 @@ Validation-focused; all forms are `novalidate`, so expected messages come from a
 
 ### Phase 5 — Products CRUD
 
-| ID        | Scenario                    | Focus                                                                                                          | Status  |
-| --------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- |
-| TC-PRD-01 | Add product (valid)         | Fill all five fields, submit → new row appears in `table.product-table` with entered values                    | pending |
-| TC-PRD-02 | Add product (invalid/empty) | Submit empty form → app-side validation messages; no row added                                                 | pending |
-| TC-PRD-03 | Edit product                | Row-scoped `Edit` → fields pre-filled, change one value, save → row updated                                    | pending |
-| TC-PRD-04 | Delete product              | Row-scoped `Delete` (confirm dialog if present) → row removed; count decreases by 1                            | pending |
-| TC-PRD-05 | Simulate API errors         | Toggle "Simulate API errors", perform add/edit/delete → error state with retry appears, then recovers on retry | pending |
+| ID        | Scenario                    | Focus                                                                                                          | Status          |
+| --------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
+| TC-PRD-01 | Add product (valid)         | Fill all five fields, submit → new row appears in `table.product-table` with entered values                    | done 2026-11-03 |
+| TC-PRD-02 | Add product (invalid/empty) | Submit empty form → app-side validation messages; no row added                                                 | done 2026-11-03 |
+| TC-PRD-03 | Edit product                | Row-scoped `Edit` → fields pre-filled, change one value, save → row updated                                    | done 2026-11-03 |
+| TC-PRD-04 | Delete product              | Row-scoped `Delete` (confirm dialog if present) → row removed; count decreases by 1                            | done 2026-11-03 |
+| TC-PRD-05 | Simulate API errors         | Toggle "Simulate API errors", perform add/edit/delete → error state with retry appears, then recovers on retry | done 2026-11-03 |
 
 ### Phase 6 — Home & navigation
 
