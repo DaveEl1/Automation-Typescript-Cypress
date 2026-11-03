@@ -8,6 +8,7 @@ import {
   UiElementsActor,
   type CountryOption,
   type DepartmentOption,
+  type ModalCloseMethod,
   type NotificationOption,
   type RadioOption,
   type TabOption,
@@ -291,6 +292,58 @@ export class UiElementsCoordinator extends BaseCoordinator<UiElementsPage> {
     this.actor.goToPage(lastPage);
     this.expectValid(this.validator.paginationShowsPage(lastPage));
     this.expectValid(this.validator.paginationButtonsEnabled(true, false));
+  }
+
+  verifyProgressRunsToCompletion(): void {
+    this.open();
+    this.actor.startProgress();
+    this.expectValid(this.validator.progressRunning());
+    this.actor.waitForProgressComplete();
+    this.expectValid(this.validator.progressComplete());
+  }
+
+  verifyToastShowsMessage(message: string): void {
+    this.open();
+    this.expectValid(this.validator.toastOutputShowsDefault());
+    this.actor.showToast();
+    this.expectValid(this.validator.toastShows(message));
+  }
+
+  verifyModalClosesVia(method: ModalCloseMethod): void {
+    this.open();
+    this.expectValid(this.validator.modalIsOpen(false));
+    this.actor.openModal();
+    this.expectValid(this.validator.modalIsOpen(true));
+    this.actor.closeModal(method);
+    this.actor.waitForModalToClose();
+    this.expectValid(this.validator.modalIsOpen(false));
+  }
+
+  verifyTooltipShowsWhileHovered(text: string): void {
+    this.open();
+    this.expectValid(this.validator.tooltipHidden());
+    this.actor.hoverTooltipTrigger();
+    this.expectValid(this.validator.tooltipShows(text));
+    this.actor.unhoverTooltipTrigger();
+    this.actor.waitForTooltipToClose();
+    this.expectValid(this.validator.tooltipHidden());
+  }
+
+  verifyTooltipShowsWhileFocused(text: string): void {
+    this.open();
+    this.actor.focusTooltipTrigger();
+    this.expectValid(this.validator.tooltipShows(text));
+    this.actor.blurTooltipTrigger();
+    this.actor.waitForTooltipToClose();
+    this.expectValid(this.validator.tooltipHidden());
+  }
+
+  verifyStarRatingTracksSelection(ratings: readonly number[]): void {
+    this.open();
+    for (const rating of ratings) {
+      this.actor.rateStars(rating);
+      this.expectValid(this.validator.starRatingShows(rating));
+    }
   }
 
   private expectValid(result: Cypress.Chainable<ValidationResult>): void {

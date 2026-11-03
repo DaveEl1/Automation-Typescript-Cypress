@@ -1,4 +1,5 @@
 import '@testing-library/cypress/add-commands';
+import { MODAL_CLOSE_METHODS } from '../../src/framework/pages/ui-elements/ui-elements-actor';
 import { UiElementsCoordinator } from '../../src/framework/pages/ui-elements/ui-elements-coordinator';
 import { UiElementsPage } from '../../src/framework/pages/ui-elements/ui-elements-page';
 
@@ -139,5 +140,31 @@ describe('UI Elements', () => {
 
   it('Should disable Previous on the first page and Next on the last When paging to the boundaries', () => {
     coordinator.verifyPaginationDisablesButtonsAtBoundaries();
+  });
+
+  it('Should disable Start while running then reach 100% and offer Restart When the progress bar is started', () => {
+    coordinator.verifyProgressRunsToCompletion();
+  });
+
+  it('Should show the success toast and echo it in output When Show Toast is clicked', () => {
+    coordinator.verifyToastShowsMessage('Success! Action completed.');
+  });
+
+  for (const method of MODAL_CLOSE_METHODS) {
+    it(`Should close the modal When dismissed via ${method}`, () => {
+      coordinator.verifyModalClosesVia(method);
+    });
+  }
+
+  it('Should show the tooltip only while hovered When the trigger is hovered then left', () => {
+    coordinator.verifyTooltipShowsWhileHovered('This is a tooltip');
+  });
+
+  it('Should show the tooltip only while focused When the trigger is focused then blurred', () => {
+    coordinator.verifyTooltipShowsWhileFocused('This is a tooltip');
+  });
+
+  it('Should highlight stars up to the clicked one When rating 3 then 1', () => {
+    coordinator.verifyStarRatingTracksSelection([3, 1]);
   });
 });

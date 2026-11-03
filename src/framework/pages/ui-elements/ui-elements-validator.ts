@@ -11,6 +11,7 @@ import {
   NOTIFICATION_LABELS,
   PAGINATION_PAGE_COUNT,
   RADIO_LABELS,
+  STAR_COUNT,
   TAB_OPTIONS,
   type CountryOption,
   type DepartmentOption,
@@ -26,6 +27,7 @@ const OUTPUT_PREFIX = 'Output: ';
 const SELECTED_PREFIX = 'Selected: ';
 const NOTHING_SELECTED = 'Nothing selected';
 const FILE_CLEAR_BUTTON_LABEL = 'Clear files';
+const PROGRESS_RESTART_LABEL = 'Restart';
 
 const TAB_CONTENT: Record<TabOption, string> = {
   overview: 'A high-level summary of the dashboard.',
@@ -284,6 +286,91 @@ export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
                 `Previous is ${describe(actualPrevious)} and Next is ${describe(actualNext)}, expected ${describe(previous)} / ${describe(next)}`,
               );
         }),
+    );
+  }
+
+  progressRunning(): Cypress.Chainable<ValidationResult> {
+    return getAttribute(this.locators.progressStartButton(), 'disabled').then((disabled) =>
+      disabled !== null
+        ? ValidationResult.ok('progress start button is disabled while running')
+        : ValidationResult.fail(
+            'progress start button is enabled, expected it disabled while running',
+          ),
+    );
+  }
+
+  progressComplete(): Cypress.Chainable<ValidationResult> {
+    return readText(this.locators.progressValue()).then((value) =>
+      getAttribute(this.locators.progressBar(), 'aria-valuenow').then((valueNow) =>
+        readText(this.locators.progressStartButton()).then((label) => {
+          const passed = value === '100%' && valueNow === '100' && label === PROGRESS_RESTART_LABEL;
+          return passed
+            ? ValidationResult.ok(
+                `progress shows 100% (aria-valuenow 100) and the button reads "${PROGRESS_RESTART_LABEL}"`,
+              )
+            : ValidationResult.fail(
+                `progress shows "${value}" (aria-valuenow ${valueNow}) with button "${label}", expected 100% / 100 / "${PROGRESS_RESTART_LABEL}"`,
+              );
+        }),
+      ),
+    );
+  }
+
+  toastOutputShowsDefault(): Cypress.Chainable<ValidationResult> {
+    return this.outputShows(this.locators.toastOutput(), `${OUTPUT_PREFIX}No toast shown`, 'toast');
+  }
+
+  toastShows(message: string): Cypress.Chainable<ValidationResult> {
+    return readText(this.locators.toast()).then((text) =>
+      readText(this.locators.toastOutput()).then((output) =>
+        text === message && output === `${OUTPUT_PREFIX}${message}`
+          ? ValidationResult.ok(`toast and output show "${message}"`)
+          : ValidationResult.fail(
+              `toast shows "${text}" and output "${output}", expected "${message}" in both`,
+            ),
+      ),
+    );
+  }
+
+  modalIsOpen(open: boolean): Cypress.Chainable<ValidationResult> {
+    return elementExists(this.locators.modalDialogSelector()).then((exists) =>
+      exists === open
+        ? ValidationResult.ok(`modal dialog is ${open ? 'open' : 'closed'}`)
+        : ValidationResult.fail(
+            `modal dialog is ${exists ? 'open' : 'closed'}, expected it ${open ? 'open' : 'closed'}`,
+          ),
+    );
+  }
+
+  tooltipShows(text: string): Cypress.Chainable<ValidationResult> {
+    return readText(this.locators.tooltip()).then((actual) =>
+      actual === text
+        ? ValidationResult.ok(`tooltip shows "${text}"`)
+        : ValidationResult.fail(`tooltip shows "${actual}", expected "${text}"`),
+    );
+  }
+
+  tooltipHidden(): Cypress.Chainable<ValidationResult> {
+    return elementExists(this.locators.tooltipSelector()).then((exists) =>
+      exists
+        ? ValidationResult.fail('tooltip is shown, expected it to be removed')
+        : ValidationResult.ok('tooltip is not rendered'),
+    );
+  }
+
+  starRatingShows(rating: number): Cypress.Chainable<ValidationResult> {
+    const unit = rating === 1 ? 'star' : 'stars';
+    const expectedOutput = `${OUTPUT_PREFIX}${rating} ${unit}`;
+    const expectedActive = Array.from({ length: STAR_COUNT }, (_, i) => i < rating);
+    return readText(this.locators.starRatingOutput()).then((output) =>
+      readAttributes(this.locators.stars(), 'class').then((classes) => {
+        const active = classes.map((className) => (className ?? '').split(' ').includes('active'));
+        return output === expectedOutput && active.join() === expectedActive.join()
+          ? ValidationResult.ok(`star rating shows "${expectedOutput}" with ${rating} active`)
+          : ValidationResult.fail(
+              `star rating shows "${output}" with active [${active.join(', ')}], expected "${expectedOutput}" with the first ${rating} active`,
+            );
+      }),
     );
   }
 

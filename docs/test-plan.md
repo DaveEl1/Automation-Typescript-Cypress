@@ -100,13 +100,13 @@ The 13 blocks with no coverage after Phase 3, plus the untested Show/Hide button
 
 **7c — Advanced elements**
 
-| ID        | Block        | Steps                                                        | Expected                                                                                               | Status  |
-| --------- | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------- |
-| TC-UIE-19 | Progress bar | Click Start and wait for completion                          | Button disabled while running; `100%` and `aria-valuenow=100` within ~4 s; button relabelled "Restart" | pending |
-| TC-UIE-20 | Toast        | Click Show Toast                                             | `role=alert` "Success! Action completed." visible; output `Output: Success! Action completed.`         | pending |
-| TC-UIE-21 | Modal dialog | Open + close via Close button; via overlay click; via Escape | Dialog rendered after open; gone after each of the three close paths                                   | pending |
-| TC-UIE-22 | Tooltip      | Hover the trigger, then move away; focus the trigger         | "This is a tooltip" appears on hover/focus, is removed on mouseout                                     | pending |
-| TC-UIE-23 | Star rating  | Click star 3, then star 1                                    | `Output: 3 stars` with stars 1–3 active; then `Output: 1 star` with only star 1 active                 | pending |
+| ID        | Block        | Steps                                                        | Expected                                                                                               | Status          |
+| --------- | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | --------------- |
+| TC-UIE-19 | Progress bar | Click Start and wait for completion                          | Button disabled while running; `100%` and `aria-valuenow=100` within ~4 s; button relabelled "Restart" | done 2026-11-03 |
+| TC-UIE-20 | Toast        | Click Show Toast                                             | `role=alert` "Success! Action completed." visible; output `Output: Success! Action completed.`         | done 2026-11-03 |
+| TC-UIE-21 | Modal dialog | Open + close via Close button; via overlay click; via Escape | Dialog rendered after open; gone after each of the three close paths                                   | done 2026-11-03 |
+| TC-UIE-22 | Tooltip      | Hover the trigger, then move away; focus the trigger         | "This is a tooltip" appears on hover/focus, is removed on mouseout                                     | done 2026-11-03 |
+| TC-UIE-23 | Star rating  | Click star 3, then star 1                                    | `Output: 3 stars` with stars 1–3 active; then `Output: 1 star` with only star 1 active                 | done 2026-11-03 |
 
 ## Definition of done (per test case)
 

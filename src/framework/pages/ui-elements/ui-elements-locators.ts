@@ -200,4 +200,78 @@ export class UiElementsLocators extends BaseLocators {
   paginationOutput() {
     return this.page.getByTestId('ui-pagination-output');
   }
+
+  progressBar() {
+    return this.page.getByTestId('ui-progress-bar');
+  }
+
+  progressValue() {
+    return this.page.getByTestId('ui-progress-value');
+  }
+
+  progressStartButton() {
+    return this.page.getByTestId('ui-progress-start-button');
+  }
+
+  toastButton() {
+    return this.page.getByTestId('ui-toast-button');
+  }
+
+  /** The toast has no test id; role="alert" has no accessible name, so match by role attribute. */
+  toast() {
+    return this.page.get('[role="alert"]');
+  }
+
+  toastOutput() {
+    return this.page.getByTestId('ui-output-toast');
+  }
+
+  modalOpenButton() {
+    return this.page.getByTestId('ui-modal-open-button');
+  }
+
+  modalDialog() {
+    return this.page.getByTestId('ui-modal-dialog');
+  }
+
+  modalOverlay() {
+    return this.page.getByTestId('ui-modal-overlay');
+  }
+
+  modalCloseButton() {
+    return this.page.getByTestId('ui-modal-close-button');
+  }
+
+  modalDialogSelector() {
+    return '[data-testid="ui-modal-dialog"]';
+  }
+
+  documentBody() {
+    return this.page.get('body');
+  }
+
+  tooltipTrigger() {
+    return this.page.getByTestId('ui-tooltip-trigger');
+  }
+
+  /** The tooltip has no test id or role; it is only rendered while the trigger is hovered or focused. */
+  tooltip() {
+    return this.page.get(this.tooltipSelector());
+  }
+
+  tooltipSelector() {
+    return '.tooltip-wrapper .tooltip';
+  }
+
+  star(rating: number) {
+    return this.page.getByTestId(`ui-star-${rating}`);
+  }
+
+  stars() {
+    return this.page.get('[data-testid^="ui-star-"]');
+  }
+
+  starRatingOutput() {
+    return this.page.getByTestId('ui-output-star-rating');
+  }
 }

@@ -2,10 +2,14 @@ import { BaseActor } from '../../base/base-actor';
 import { attachFile } from '../../base/actions/attach-file';
 import { clearField } from '../../base/actions/clear-field';
 import { click } from '../../base/actions/click';
+import { blur, focus } from '../../base/actions/focus';
+import { hover, unhover } from '../../base/actions/hover';
+import { pressKey } from '../../base/actions/press-key';
 import { selectOption } from '../../base/actions/select';
 import { setValue } from '../../base/actions/set-value';
 import { setChecked } from '../../base/actions/toggle';
 import { typeText } from '../../base/actions/type-text';
+import { waitForAbsent, waitForText } from '../../base/actions/wait';
 import type { SortableColumn, UiElementsLocators } from './ui-elements-locators';
 
 export const RADIO_OPTIONS = ['monthly', 'quarterly', 'annual'] as const;
@@ -44,6 +48,11 @@ export const TAB_OPTIONS = ['overview', 'activity', 'settings'] as const;
 export type TabOption = (typeof TAB_OPTIONS)[number];
 
 export const PAGINATION_PAGE_COUNT = 7;
+
+export const STAR_COUNT = 5;
+
+export const MODAL_CLOSE_METHODS = ['button', 'overlay', 'escape'] as const;
+export type ModalCloseMethod = (typeof MODAL_CLOSE_METHODS)[number];
 
 export class UiElementsActor extends BaseActor<UiElementsLocators> {
   typeIntoTextField(text: string): void {
@@ -154,5 +163,66 @@ export class UiElementsActor extends BaseActor<UiElementsLocators> {
 
   goToPage(page: number): void {
     click(this.locators.paginationPage(page));
+  }
+
+  startProgress(): void {
+    click(this.locators.progressStartButton());
+  }
+
+  waitForProgressComplete(): void {
+    waitForText(this.locators.progressValue(), '100%');
+  }
+
+  showToast(): void {
+    click(this.locators.toastButton());
+  }
+
+  openModal(): void {
+    click(this.locators.modalOpenButton());
+  }
+
+  closeModal(via: ModalCloseMethod): void {
+    switch (via) {
+      case 'button':
+        click(this.locators.modalCloseButton());
+        break;
+      case 'overlay':
+        // The dialog sits in the middle of the overlay, so click a corner of the overlay itself.
+        click(this.locators.modalOverlay(), 'topLeft');
+        break;
+      case 'escape':
+        pressKey(this.locators.documentBody(), 'esc');
+        break;
+    }
+  }
+
+  // Escape is handled by a document listener, so the close can land after the keystroke returns.
+  waitForModalToClose(): void {
+    waitForAbsent(this.locators.modalDialog());
+  }
+
+  hoverTooltipTrigger(): void {
+    hover(this.locators.tooltipTrigger());
+  }
+
+  unhoverTooltipTrigger(): void {
+    unhover(this.locators.tooltipTrigger());
+  }
+
+  focusTooltipTrigger(): void {
+    focus(this.locators.tooltipTrigger());
+  }
+
+  blurTooltipTrigger(): void {
+    blur(this.locators.tooltipTrigger());
+  }
+
+  // The tooltip is removed ~20 ms after mouseout/blur, not synchronously.
+  waitForTooltipToClose(): void {
+    waitForAbsent(this.locators.tooltip());
+  }
+
+  rateStars(rating: number): void {
+    click(this.locators.star(rating));
   }
 }
