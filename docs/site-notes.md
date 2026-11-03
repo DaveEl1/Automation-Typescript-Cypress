@@ -8,17 +8,17 @@ Local SPA with four client-side sections, reachable via the top nav bar. Verifie
 
 Nav buttons — each has a `data-testid`:
 
-| Button                            | `data-testid`     | Navigates to   |
-| --------------------------------- | ----------------- | -------------- |
-| `Reach Catalog` (brand, leftmost) | `site-brand`      | `/` (Home)     |
-| `Home`                            | `nav-home`        | `/`            |
-| `Products`                        | `nav-products`    | `/products`    |
-| `Forms`                           | `nav-forms`       | `/forms`       |
-| `UI Elements`                     | `nav-ui-elements` | `/ui-elements` |
+| Button                                       | `data-testid`     | Navigates to   |
+| -------------------------------------------- | ----------------- | -------------- |
+| `React Automation Example` (brand, leftmost) | `site-brand`      | `/` (Home)     |
+| `Home`                                       | `nav-home`        | `/`            |
+| `Products`                                   | `nav-products`    | `/products`    |
+| `Forms`                                      | `nav-forms`       | `/forms`       |
+| `UI Elements`                                | `nav-ui-elements` | `/ui-elements` |
 
 ## Home (`/`)
 
-- `h1.hero-title` — "Reach Catalog".
+- `h1.hero-title` — "React Automation Example" (was "Reach Catalog" until the app renamed its brand; observed 2026-11-03, page title "React Automation Example — Product CRUD demo").
 - CTA: `button.btn-primary[data-testid=home-browse-products]` "Open product manager" → navigates to `/products`.
 - Feature grid with 4 cards (Read / Create / Update / Delete) describing the Products section. No interactive elements beyond nav + CTA.
 
