@@ -8,6 +8,8 @@ const RADIO_TEST_IDS: Record<RadioValue, string> = {
   annual: 'ui-radio-annual',
 };
 
+export type NotificationValue = 'email' | 'sms' | 'push-notifications';
+
 export class UiElementsLocators extends BaseLocators {
   textFieldInput() {
     return this.page.getByTestId('ui-text-field');
@@ -25,12 +27,28 @@ export class UiElementsLocators extends BaseLocators {
     return this.page.getByTestId('ui-password-toggle-visibility');
   }
 
+  clickCounterButton() {
+    return this.page.getByTestId('ui-click-counter-button');
+  }
+
+  clickCounterOutput() {
+    return this.page.getByTestId('ui-click-counter-output');
+  }
+
   checkbox() {
     return this.page.getByTestId('ui-single-checkbox');
   }
 
   checkboxOutput() {
     return this.page.getByTestId('ui-output-single-checkbox');
+  }
+
+  multiCheckbox(value: NotificationValue) {
+    return this.page.getByTestId(`ui-multi-checkbox-${value}`);
+  }
+
+  multiCheckboxesOutput() {
+    return this.page.getByTestId('ui-multi-checkboxes-output');
   }
 
   radioOption(value: RadioValue) {
@@ -47,6 +65,26 @@ export class UiElementsLocators extends BaseLocators {
 
   dropdownOutput() {
     return this.page.getByTestId('ui-output-single-dropdown');
+  }
+
+  multiSelectDropdown() {
+    return this.page.getByTestId('ui-multi-select-dropdown');
+  }
+
+  multiSelectDropdownOutput() {
+    return this.page.getByTestId('ui-multi-select-dropdown-output');
+  }
+
+  searchInput() {
+    return this.page.getByTestId('ui-search-input');
+  }
+
+  searchResultItems() {
+    return this.page.get(`${this.searchResultsListSelector()} > li`);
+  }
+
+  searchResultsListSelector() {
+    return '[data-testid="ui-search-results"]';
   }
 
   slider() {

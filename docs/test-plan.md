@@ -75,6 +75,39 @@ Validation-focused; all forms are `novalidate`, so expected messages come from a
 | TC-HOME-01 | Nav bar  | Each nav button lands on the correct route and heading | pending |
 | TC-HOME-02 | CTA      | "Open product manager" navigates to `/products`        | pending |
 
+### Phase 7 — UI Elements: remaining blocks
+
+The 13 blocks with no coverage after Phase 3, plus the untested Show/Hide button on the already-covered password input. Probed against the live DOM 2026-11-03 — exact strings and quirks are in `docs/site-notes.md`. Same pattern as Phases 2–3 (set control → assert output/state), batched by the page's `h2` groups. Independent of Phases 5–6.
+
+**7a — Basic & interactive leftovers**
+
+| ID        | Block                 | Steps                                                   | Expected                                                                                            | Status          |
+| --------- | --------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------- |
+| TC-UIE-10 | Click counter         | Click once, then again                                  | `Clicked 1 time` (singular), then `Clicked 2 times`                                                 | done 2026-11-03 |
+| TC-UIE-11 | Multi checkboxes      | Check Email, then Push notifications; then uncheck both | `Selected: Email` → `Selected: Email, Push notifications` → `Nothing selected`                      | done 2026-11-03 |
+| TC-UIE-12 | Multi select dropdown | Select Engineering + Sales; then deselect all           | `Selected: Engineering, Sales` → `Nothing selected`                                                 | done 2026-11-03 |
+| TC-UIE-13 | Search input          | Type `AP`; type a term with no match; clear             | Results are exactly Apple, Apricot, Grape (case-insensitive substring); list not rendered otherwise | done 2026-11-03 |
+| TC-UIE-14 | Password visibility   | Type a secret, click Show, then Hide                    | Input `type=text` + button "Hide", then back to `type=password` + "Show"                            | done 2026-11-03 |
+
+**7b — Complex components**
+
+| ID        | Block      | Steps                                                | Expected                                                                                                   | Status  |
+| --------- | ---------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------- |
+| TC-UIE-15 | Accordion  | Check default; expand header 1; click header 1 again | Panel 0 open by default; only panel 1 open (single-open); then all collapsed (`aria-expanded`, panel gone) | pending |
+| TC-UIE-16 | Tabs       | Click Activity, Settings, Overview in turn           | `ui-tabs-output` shows that tab's copy; `aria-selected=true` only on the clicked tab                       | pending |
+| TC-UIE-17 | Data table | Check default; click Name; click Price twice         | Name A→Z by default, then Z→A; Price low→high, then high→low; `aria-sort` follows the active column        | pending |
+| TC-UIE-18 | Pagination | Check page 1; Next; jump to page 7; Previous         | `Page 1 of 7` + Prev disabled; `Page 2 of 7`; `Page 7 of 7` + Next disabled; `Page 6 of 7`                 | pending |
+
+**7c — Advanced elements**
+
+| ID        | Block        | Steps                                                        | Expected                                                                                               | Status  |
+| --------- | ------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------- |
+| TC-UIE-19 | Progress bar | Click Start and wait for completion                          | Button disabled while running; `100%` and `aria-valuenow=100` within ~4 s; button relabelled "Restart" | pending |
+| TC-UIE-20 | Toast        | Click Show Toast                                             | `role=alert` "Success! Action completed." visible; output `Output: Success! Action completed.`         | pending |
+| TC-UIE-21 | Modal dialog | Open + close via Close button; via overlay click; via Escape | Dialog rendered after open; gone after each of the three close paths                                   | pending |
+| TC-UIE-22 | Tooltip      | Hover the trigger, then move away; focus the trigger         | "This is a tooltip" appears on hover/focus, is removed on mouseout                                     | pending |
+| TC-UIE-23 | Star rating  | Click star 3, then star 1                                    | `Output: 3 stars` with stars 1–3 active; then `Output: 1 star` with only star 1 active                 | pending |
+
 ## Definition of done (per test case)
 
 1. Locators, actor(s), validator(s), coordinator wired per architecture rules (one file each; no mixing journey code with action code).

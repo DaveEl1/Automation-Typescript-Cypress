@@ -17,12 +17,48 @@ describe('UI Elements', () => {
     coordinator.verifyPasswordFieldMasksSecret('s3cret!');
   });
 
+  it('Should reveal then re-mask the password When the Show/Hide button is clicked twice', () => {
+    coordinator.verifyPasswordVisibilityToggles('s3cret!');
+  });
+
+  it('Should pluralize the count only above one When the click counter is clicked twice', () => {
+    coordinator.verifyClickCounterPluralizesCount();
+  });
+
   it('Should track both states in output When toggling the checkbox off then on', () => {
     coordinator.verifyCheckboxOutputTracksState();
   });
 
   it('Should show each selected option label in output When selecting radio options A through C in turn', () => {
     coordinator.verifyRadioGroupTracksEachSelection();
+  });
+
+  it('Should list checked options then "Nothing selected" When notification checkboxes are checked then unchecked', () => {
+    coordinator.verifyMultiCheckboxesTrackSelections(['email', 'push-notifications']);
+  });
+
+  it('Should list checked options in click order When checkboxes are checked out of page order', () => {
+    coordinator.verifyMultiCheckboxesTrackSelections(['push-notifications', 'sms', 'email']);
+  });
+
+  it('Should list departments in option order then "Nothing selected" When multi-selecting then clearing', () => {
+    coordinator.verifyMultiSelectTracksSelectedDepartments(['Sales', 'Engineering']);
+  });
+
+  it('Should show case-insensitive substring matches When searching for "AP"', () => {
+    coordinator.verifySearchShowsMatchingResults('AP', ['Apple', 'Apricot', 'Grape']);
+  });
+
+  it('Should remove the results list When the search term matches nothing', () => {
+    coordinator.verifySearchHidesResultsWhenNothingMatches(
+      'ap',
+      ['Apple', 'Apricot', 'Grape'],
+      'xyz',
+    );
+  });
+
+  it('Should remove the results list When the search input is cleared', () => {
+    coordinator.verifySearchHidesResultsWhenCleared('cherry', ['Cherry']);
   });
 
   it('Should show the selected country in output When choosing each dropdown option in turn', () => {

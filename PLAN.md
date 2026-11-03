@@ -168,6 +168,41 @@ Validation-focused; all forms are `novalidate`, so expected messages must be cap
 
 **Verify:** full suite green — `npm run test` (all specs) + `npm run typecheck && npm run lint`.
 
+## Phase 7 — UI Elements: remaining blocks (`pages/ui-elements/`)
+
+Covers TC-UIE-10..23 from `docs/test-plan.md`. No dependency on Phases 5–6; can run before them. Extends the existing UI Elements stack (one file per page — no new page files). Three batches, each finished green and reviewed before the next.
+
+**New / extended actions** (`src/framework/base/actions/`, one file each):
+
+1. [ ] `hover.ts` — `hover(element)` / `unhover(element)` via `trigger('mouseover')` / `trigger('mouseout')` (Cypress has no native hover; React's `onMouseEnter` listens to `mouseover`, verified in the browser)
+2. [ ] `press-key.ts` — `pressKey(element, key)` for Escape on the modal (`type('{esc}')` on the focused dialog/body)
+3. [ ] `click.ts` — optional `position` argument (`click(element, 'topLeft')`) so the overlay is clicked outside the dialog it contains
+4. [ ] `wait.ts` — add `waitForText(element, text)` (retrying `should('have.text', …)`). Needed because validators read text inside `.then()`, which Cypress does not retry — fine for synchronous outputs, but the progress bar takes ~4 s
+5. [x] `read-texts.ts` — `readTexts(elements)` → `string[]` for table columns and search results
+
+**Batch 7a — basic & interactive leftovers** (TC-UIE-10..14)
+
+1. [x] Locators: `clickCounterButton/Output`, `multiCheckbox(option)` + output, `multiSelectDropdown` + output, `searchInput`, `searchResults`, `searchResultsSelector()` (for the absent-list check, like `fileUploadListSelector`)
+2. [x] Actor: `clickCounter(times)`, `setMultiCheckbox(option, checked)`, `selectDepartments(list)` (`select([])` to clear), `search(term)` / `clearSearch()`, `togglePasswordVisibility()`
+3. [x] Validator: `clickCounterShows(n)` (encodes the singular/plural rule), `multiCheckboxesOutputShows(labels)`, `multiSelectOutputShows(labels)`, `searchResultsAre(names)`, `searchResultsAbsent()`, `passwordFieldIsVisible(boolean)` (type + button label)
+4. [x] Coordinator + 5–7 tests in `ui-elements.cy.ts`
+
+**Batch 7b — complex components** (TC-UIE-15..18)
+
+1. [ ] Locators: `accordionHeader(i)` / `accordionContent(i)`, `tab(name)` + `tabsOutput`, `tableSortButton(column)`, `tableColumnCells(column)`, `tableHeader(column)` (for `aria-sort`), `paginationPrev/Next/Page(n)/Output`
+2. [ ] Actor: `toggleAccordion(i)`, `selectTab(name)`, `sortTableBy(column)`, `nextPage()` / `previousPage()` / `goToPage(n)`
+3. [ ] Validator: `onlyAccordionPanelOpen(i | null)`, `tabSelected(name)` (output copy + `aria-selected`), `tableColumnSorted(column, direction)` (compares cell order against a locally sorted copy — price parsed from `$<n>`), `paginationShows(page, total)`, `paginationButtonsEnabled(prev, next)`
+4. [ ] Coordinator + 4–6 tests
+
+**Batch 7c — advanced elements** (TC-UIE-19..23)
+
+1. [ ] Locators: `progressBar`, `progressValue`, `progressStartButton`; `toastButton`, `toast()` (`getByRole('alert')` — no testid), `toastOutput`; `modalOpenButton`, `modalDialog`, `modalOverlay`, `modalCloseButton`, `modalDialogSelector()`; `tooltipTrigger`, `tooltip()` (`getByText('This is a tooltip')` — no testid/role); `star(n)` + `starRatingOutput`
+2. [ ] Actor: `startProgress()` + `waitForProgressComplete()` (uses `waitForText`), `showToast()`, `openModal()` / `closeModal(via: 'button' | 'overlay' | 'escape')`, `hoverTooltip()` / `unhoverTooltip()` / `focusTooltip()`, `rateStars(n)`
+3. [ ] Validator: `progressComplete()` (100% + `aria-valuenow` + "Restart"), `progressRunning()` (button disabled), `toastShows(message)`, `modalOpen()` / `modalClosed()`, `tooltipVisible(boolean)`, `starRatingShows(n)` (output + `active` class on 1..n)
+4. [ ] Coordinator + 6–8 tests (modal: one test per close path, or one data-driven coordinator method called three times)
+
+**Verify:** `npx cypress run --browser chrome --spec cypress/e2e/ui-elements.cy.ts` green after each batch; full suite + `npm run typecheck && npm run lint` after 7c. Mark TC-UIE-10..23 done in `docs/test-plan.md`.
+
 ---
 
 ## Definition of done (per test case)
@@ -184,3 +219,4 @@ Validation-focused; all forms are `novalidate`, so expected messages must be cap
 - Phase 3: complete (2026-10-09) — selection controls (dropdown/slider/toggle/date picker) + composite widgets (text area/file upload) implemented and verified against the live DOM; `ui-elements.cy.ts` covers TC-UIE-04..09 (17 tests total in spec, 18 with smoke, all green); color picker/time picker absent from the page, range input = slider (recorded in site-notes + test-plan). New actions: `set-value`, `attach-file`, `clear-field`, `element-exists`; `setChecked` gained `{ force: true }` for the CSS-hidden switch
 - Phase 4: complete (2026-10-09) — forms stack (`src/framework/pages/forms/`, 5 files, 31 verify methods) + `form.cy.ts` covering TC-FRM-01..08 (8 tests); 32 observed messages probed and recorded in site-notes; full suite 26/26 green
 - Phases 5–6: pending
+- Phase 7: in progress — remaining UI Elements blocks (TC-UIE-10..23) probed against the live DOM; site-notes UI Elements section rewritten from the probe. Batch 7a done (2026-11-03): TC-UIE-10..14, 8 new tests (`ui-elements.cy.ts` 25 passing); new action `read-texts`

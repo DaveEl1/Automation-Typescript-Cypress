@@ -17,8 +17,26 @@ export const RADIO_LABELS: Record<RadioOption, string> = {
   annual: 'Annual',
 };
 
+export const NOTIFICATION_OPTIONS = ['email', 'sms', 'push-notifications'] as const;
+export type NotificationOption = (typeof NOTIFICATION_OPTIONS)[number];
+
+export const NOTIFICATION_LABELS: Record<NotificationOption, string> = {
+  email: 'Email',
+  sms: 'SMS',
+  'push-notifications': 'Push notifications',
+};
+
 export const COUNTRY_OPTIONS = ['US', 'Canada', 'UK', 'India', 'Australia'] as const;
 export type CountryOption = (typeof COUNTRY_OPTIONS)[number];
+
+export const DEPARTMENT_OPTIONS = [
+  'Accounting',
+  'Engineering',
+  'Marketing',
+  'Sales',
+  'Support',
+] as const;
+export type DepartmentOption = (typeof DEPARTMENT_OPTIONS)[number];
 
 export const UPLOAD_FIXTURE_PATH = 'cypress/fixtures/upload-note.txt';
 
@@ -31,8 +49,22 @@ export class UiElementsActor extends BaseActor<UiElementsLocators> {
     typeText(this.locators.passwordField(), secret);
   }
 
+  togglePasswordVisibility(): void {
+    click(this.locators.passwordToggleVisibility());
+  }
+
+  clickCounterButton(times = 1): void {
+    for (let i = 0; i < times; i++) {
+      click(this.locators.clickCounterButton());
+    }
+  }
+
   toggleCheckbox(checked = true): void {
     setChecked(this.locators.checkbox(), checked);
+  }
+
+  setNotificationOption(option: NotificationOption, checked: boolean): void {
+    setChecked(this.locators.multiCheckbox(option), checked);
   }
 
   selectRadioOption(option: RadioOption): void {
@@ -45,6 +77,22 @@ export class UiElementsActor extends BaseActor<UiElementsLocators> {
 
   resetDropdown(): void {
     selectOption(this.locators.dropdown(), '');
+  }
+
+  selectDepartments(departments: readonly DepartmentOption[]): void {
+    selectOption(this.locators.multiSelectDropdown(), [...departments]);
+  }
+
+  clearDepartments(): void {
+    selectOption(this.locators.multiSelectDropdown(), []);
+  }
+
+  searchFor(term: string): void {
+    typeText(this.locators.searchInput(), term);
+  }
+
+  clearSearch(): void {
+    clearField(this.locators.searchInput());
   }
 
   setSlider(value: number): void {

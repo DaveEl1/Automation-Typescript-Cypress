@@ -3,12 +3,22 @@ import { BaseValidator } from '../../base/base-validator';
 import { elementExists } from '../../base/actions/element-exists';
 import { getAttribute } from '../../base/actions/get-attribute';
 import { readText } from '../../base/actions/read-text';
+import { readTexts } from '../../base/actions/read-texts';
 import { ValidationResult } from '../../base/validation-result';
-import { RADIO_LABELS, type CountryOption, type RadioOption } from './ui-elements-actor';
+import {
+  DEPARTMENT_OPTIONS,
+  NOTIFICATION_LABELS,
+  RADIO_LABELS,
+  type CountryOption,
+  type DepartmentOption,
+  type NotificationOption,
+  type RadioOption,
+} from './ui-elements-actor';
 import type { UiElementsLocators } from './ui-elements-locators';
 
 const OUTPUT_PREFIX = 'Output: ';
-const RADIO_OUTPUT_PREFIX = 'Selected: ';
+const SELECTED_PREFIX = 'Selected: ';
+const NOTHING_SELECTED = 'Nothing selected';
 const FILE_CLEAR_BUTTON_LABEL = 'Clear files';
 
 export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
@@ -28,6 +38,32 @@ export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
     );
   }
 
+  passwordVisibilityIs(visible: boolean): Cypress.Chainable<ValidationResult> {
+    const expectedType = visible ? 'text' : 'password';
+    const expectedLabel = visible ? 'Hide' : 'Show';
+    return getAttribute(this.locators.passwordField(), 'type').then((type) =>
+      readText(this.locators.passwordToggleVisibility()).then((label) =>
+        type === expectedType && label === expectedLabel
+          ? ValidationResult.ok(
+              `Password input is type="${expectedType}" with toggle labelled "${expectedLabel}"`,
+            )
+          : ValidationResult.fail(
+              `Expected type="${expectedType}" and toggle "${expectedLabel}", but found type="${type}" and toggle "${label}"`,
+            ),
+      ),
+    );
+  }
+
+  clickCounterShows(count: number): Cypress.Chainable<ValidationResult> {
+    // The app pluralizes here, unlike the text area's "<n> characters".
+    const unit = count === 1 ? 'time' : 'times';
+    return this.outputShows(
+      this.locators.clickCounterOutput(),
+      `Clicked ${count} ${unit}`,
+      'click counter',
+    );
+  }
+
   checkboxOutputShows(checked: boolean): Cypress.Chainable<ValidationResult> {
     const expected = checked ? 'Checked' : 'Unchecked';
     return this.outputShows(
@@ -40,8 +76,48 @@ export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
   radioOutputShows(option: RadioOption): Cypress.Chainable<ValidationResult> {
     return this.outputShows(
       this.locators.radioOutput(),
-      `${RADIO_OUTPUT_PREFIX}${RADIO_LABELS[option]}`,
+      `${SELECTED_PREFIX}${RADIO_LABELS[option]}`,
       'radio group',
+    );
+  }
+
+  /** Expects labels in the order the options were checked — the app lists them in click order. */
+  notificationOutputShows(
+    checkedInOrder: readonly NotificationOption[],
+  ): Cypress.Chainable<ValidationResult> {
+    return this.selectionOutputShows(
+      this.locators.multiCheckboxesOutput(),
+      checkedInOrder.map((option) => NOTIFICATION_LABELS[option]),
+      'multi checkboxes',
+    );
+  }
+
+  /** The app lists selected departments in option order, whatever order they were picked in. */
+  departmentOutputShows(
+    selected: readonly DepartmentOption[],
+  ): Cypress.Chainable<ValidationResult> {
+    return this.selectionOutputShows(
+      this.locators.multiSelectDropdownOutput(),
+      DEPARTMENT_OPTIONS.filter((option) => selected.includes(option)),
+      'multi select dropdown',
+    );
+  }
+
+  searchResultsAre(expected: readonly string[]): Cypress.Chainable<ValidationResult> {
+    return readTexts(this.locators.searchResultItems()).then((results) =>
+      results.join(', ') === expected.join(', ')
+        ? ValidationResult.ok(`search results are [${expected.join(', ')}]`)
+        : ValidationResult.fail(
+            `search results are [${results.join(', ')}], expected [${expected.join(', ')}]`,
+          ),
+    );
+  }
+
+  searchResultsHidden(): Cypress.Chainable<ValidationResult> {
+    return elementExists(this.locators.searchResultsListSelector()).then((exists) =>
+      exists
+        ? ValidationResult.fail('search results list is shown, expected it to be absent')
+        : ValidationResult.ok('search results list is absent'),
     );
   }
 
@@ -110,6 +186,16 @@ export class UiElementsValidator extends BaseValidator<UiElementsLocators> {
             `clear button label is "${text}", expected "${FILE_CLEAR_BUTTON_LABEL}"`,
           ),
     );
+  }
+
+  private selectionOutputShows(
+    element: Element,
+    labels: readonly string[],
+    label: string,
+  ): Cypress.Chainable<ValidationResult> {
+    const expected =
+      labels.length > 0 ? `${SELECTED_PREFIX}${labels.join(', ')}` : NOTHING_SELECTED;
+    return this.outputShows(element, expected, label);
   }
 
   private outputShows(

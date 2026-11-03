@@ -6,6 +6,8 @@ import {
   UPLOAD_FIXTURE_PATH,
   UiElementsActor,
   type CountryOption,
+  type DepartmentOption,
+  type NotificationOption,
   type RadioOption,
 } from './ui-elements-actor';
 import type { UiElementsPage } from './ui-elements-page';
@@ -39,6 +41,74 @@ export class UiElementsCoordinator extends BaseCoordinator<UiElementsPage> {
     this.open();
     this.actor.enterPassword(secret);
     this.expectValid(this.validator.passwordFieldMasksSecret());
+  }
+
+  verifyPasswordVisibilityToggles(secret: string): void {
+    this.open();
+    this.actor.enterPassword(secret);
+    this.expectValid(this.validator.passwordVisibilityIs(false));
+    this.actor.togglePasswordVisibility();
+    this.expectValid(this.validator.passwordVisibilityIs(true));
+    this.actor.togglePasswordVisibility();
+    this.expectValid(this.validator.passwordVisibilityIs(false));
+  }
+
+  verifyClickCounterPluralizesCount(): void {
+    this.open();
+    this.expectValid(this.validator.clickCounterShows(0));
+    this.actor.clickCounterButton();
+    this.expectValid(this.validator.clickCounterShows(1));
+    this.actor.clickCounterButton();
+    this.expectValid(this.validator.clickCounterShows(2));
+  }
+
+  verifyMultiCheckboxesTrackSelections(options: readonly NotificationOption[]): void {
+    this.open();
+    const checked: NotificationOption[] = [];
+    for (const option of options) {
+      this.actor.setNotificationOption(option, true);
+      checked.push(option);
+      this.expectValid(this.validator.notificationOutputShows([...checked]));
+    }
+    for (const option of options) {
+      this.actor.setNotificationOption(option, false);
+      checked.shift();
+      this.expectValid(this.validator.notificationOutputShows([...checked]));
+    }
+  }
+
+  verifyMultiSelectTracksSelectedDepartments(departments: readonly DepartmentOption[]): void {
+    this.open();
+    this.actor.selectDepartments(departments);
+    this.expectValid(this.validator.departmentOutputShows(departments));
+    this.actor.clearDepartments();
+    this.expectValid(this.validator.departmentOutputShows([]));
+  }
+
+  verifySearchShowsMatchingResults(term: string, expected: readonly string[]): void {
+    this.open();
+    this.actor.searchFor(term);
+    this.expectValid(this.validator.searchResultsAre(expected));
+  }
+
+  verifySearchHidesResultsWhenNothingMatches(
+    matchingTerm: string,
+    matchingResults: readonly string[],
+    unmatchedTerm: string,
+  ): void {
+    this.open();
+    this.actor.searchFor(matchingTerm);
+    this.expectValid(this.validator.searchResultsAre(matchingResults));
+    this.actor.searchFor(unmatchedTerm);
+    this.expectValid(this.validator.searchResultsHidden());
+  }
+
+  verifySearchHidesResultsWhenCleared(term: string, expected: readonly string[]): void {
+    this.open();
+    this.actor.searchFor(term);
+    this.expectValid(this.validator.searchResultsAre(expected));
+    this.actor.clearSearch();
+    this.expectValid(this.validator.searchResultsHidden());
   }
 
   verifyCheckboxOutputTracksState(): void {
