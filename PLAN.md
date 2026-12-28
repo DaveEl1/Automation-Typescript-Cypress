@@ -63,7 +63,7 @@ Automation-Cypress/
 
 ## Prerequisites
 
-- Node 20+ LTS, npm available on PATH.
+- Node 22 or 24 LTS, npm available on PATH.
 - Reach Catalog dev server running at `http://localhost:5173/` (start it before running any spec).
 
 ---

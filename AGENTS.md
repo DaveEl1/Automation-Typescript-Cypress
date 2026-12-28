@@ -37,9 +37,13 @@ Dependencies are npm packages declared in `package.json`. `REQUIREMENTS.md` is t
 - Interactive runner: `npm run test:open` (opens e2e testing in Chrome)
 - Typecheck: `npm run typecheck`; Lint: `npm run lint`; Format: `npm run format`
 
+## CI
+
+`.github/workflows/ci.yml` runs the static checks, then one Chrome job per spec file against the app repo (`DaveEl1/React-Automation-Example`) pinned at `APP_COMMIT`. When the app changes, update that commit together with the tests and `docs/site-notes.md`.
+
 ## Setup gotchas
 
-- Node 20+ LTS required. E2e runs use Chrome, pinned via `--browser chrome` in the `test` / `test:open` npm scripts (Cypress config files can't set a browser); if it is missing, install it or run `npx cypress run` with a different `--browser`. Cypress's bundled Electron browser installs automatically on first run; verify with `npx cypress verify`. If tests fail with "browser not found", re-run that (or `npx cypress cache prune` and reinstall).
+- Node 22 or 24 LTS required (Cypress 16). E2e runs use Chrome, pinned via `--browser chrome` in the `test` / `test:open` npm scripts (Cypress config files can't set a browser); if it is missing, install it or run `npx cypress run` with a different `--browser`. Cypress's bundled Electron browser installs automatically on first run; verify with `npx cypress verify`. If tests fail with "browser not found", re-run that (or `npx cypress cache prune` and reinstall).
 - Browsers live in `%LOCALAPPDATA%\Cypress\Cache` — outside the repo, so nothing to gitignore for them.
 - Cypress must be 16.3.0 or newer: older versions crash with Chrome 158+ (`* is not a valid URL`). If `npm run test` fails that way, run `npm install` to pick up the version in `package.json`.
 - The Reach Catalog dev server must be running at http://localhost:5173/ before any spec runs.

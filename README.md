@@ -1,5 +1,7 @@
 # Automation-Typescript-Cypress
 
+[![CI](https://github.com/DaveEl1/Automation-Typescript-Cypress/actions/workflows/ci.yml/badge.svg)](https://github.com/DaveEl1/Automation-Typescript-Cypress/actions/workflows/ci.yml)
+
 A Cypress + TypeScript end-to-end test framework for **Reach Catalog**, a small single-page app served locally at `http://localhost:5173/`.
 
 The point of the project is the framework design as much as the tests themselves: a modular, layered structure where test specs describe user journeys and never touch selectors or raw Cypress commands directly.
@@ -74,7 +76,7 @@ cypress.config.ts      baseUrl, viewport, timeouts
 
 ## Prerequisites
 
-- **Node.js 20 LTS or newer**
+- **Node.js 22 or 24 LTS** (required by Cypress 16)
 - **The Reach Catalog app running at `http://localhost:5173/`.** The app is not part of this repository; start it separately before running any tests.
 - **Google Chrome.** The npm test scripts run in Chrome (`--browser chrome`). To use another browser, see [Running the tests](#running-the-tests).
 
@@ -118,6 +120,15 @@ On Windows PowerShell:
 ```powershell
 $env:CYPRESS_BASE_URL = 'http://localhost:4173'; npm test
 ```
+
+## Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main`, on pull requests, every Monday and on demand:
+
+1. **Checks:** typecheck, lint and formatting.
+2. **E2E:** one parallel job per spec file. Each job builds and serves the app, then runs its spec in Chrome. New spec files are picked up automatically. Screenshots of failures are attached to the run.
+
+The app under test comes from [React-Automation-Example](https://github.com/DaveEl1/React-Automation-Example), pinned to the commit in `APP_COMMIT`. To test against a newer version of the app, update that value.
 
 ## Troubleshooting
 

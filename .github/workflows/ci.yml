@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mondays 06:00 UTC: catches breakage from browser updates on the runner image.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  # The app under test lives in its own repository. It is pinned to a commit so that a red build
+  # is never caused by an unannounced app change; update the commit deliberately.
+  APP_REPOSITORY: DaveEl1/React-Automation-Example
+  APP_COMMIT: 0f7bfcfb131a2dbc533b356947464e17f1216c10
+
+jobs:
+  checks:
+    name: Typecheck, lint, format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      specs: ${{ steps.specs.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prettier --check .
+
+      - name: List specs
+        id: specs
+        run: |
+          list=$(find cypress/e2e -name '*.cy.ts' | sort | jq -R . | jq -cs .)
+          echo "$list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    name: E2E (${{ matrix.spec }})
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per spec file, so a new spec is picked up without editing this workflow.
+        spec: ${{ fromJSON(needs.checks.outputs.specs) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out the app under test
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.APP_REPOSITORY }}
+          ref: ${{ env.APP_COMMIT }}
+          path: app
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            app/package-lock.json
+
+      - name: Cache the Cypress binary
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the app
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Serve the app
+        working-directory: app
+        run: |
+          npm run preview -- --port 5173 --strictPort > ../app.log 2>&1 &
+          curl --silent --show-error --fail --output /dev/null \
+            --retry 30 --retry-delay 1 --retry-all-errors http://localhost:5173/
+
+      - name: Run the spec in Chrome
+        run: npm test -- --spec "$SPEC"
+        env:
+          SPEC: ${{ matrix.spec }}
+
+      - name: Show the app log
+        if: failure()
+        run: cat app.log || true
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ strategy.job-index }}
+          path: cypress/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
