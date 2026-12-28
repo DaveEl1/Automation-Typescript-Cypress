@@ -8,12 +8,12 @@ The point of the project is the framework design as much as the tests themselves
 
 ## What it covers
 
-| Section     | Spec                                                | Coverage                                                                                                                                  |
-| ----------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Home        | `cypress/e2e/home.cy.ts`, `cypress/e2e/smoke.cy.ts` | Nav bar, site brand and "Open product manager" button each show the right section; smoke test that the site loads                         |
-| UI Elements | `cypress/e2e/ui-elements.cy.ts`                     | Text field, password, checkbox, radio buttons, dropdown, slider, toggle, date picker, text area, file upload                              |
-| Forms       | `cypress/e2e/form.cy.ts`                            | Sign in, create account, contact us, choose a plan, card payment, survey, account settings, search & filter: validation and success paths |
-| Products    | `cypress/e2e/product.cy.ts`                         | Listing, adding, editing and deleting products, form validation, simulated API errors with retry                                          |
+| Section     | Spec                                                | Coverage                                                                                                                                                                                                                                                            |
+| ----------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home        | `cypress/e2e/home.cy.ts`, `cypress/e2e/smoke.cy.ts` | Nav bar, site brand and "Open product manager" button each show the right section; smoke test that the site loads                                                                                                                                                   |
+| UI Elements | `cypress/e2e/ui-elements.cy.ts`                     | Inputs: text field, password show/hide, text area, search, checkboxes, radio buttons, dropdowns, slider, toggle, date picker, file upload. Components: click counter, accordion, tabs, sortable table, pagination, progress bar, toast, modal, tooltip, star rating |
+| Forms       | `cypress/e2e/form.cy.ts`                            | Sign in, create account, contact us, choose a plan, card payment, survey, account settings, search & filter: validation and success paths                                                                                                                           |
+| Products    | `cypress/e2e/product.cy.ts`                         | Listing, adding, editing and deleting products, form validation, simulated API errors with retry                                                                                                                                                                    |
 
 Test cases and their status are tracked in [`docs/test-plan.md`](docs/test-plan.md). Locators, fields and observed site behaviour are recorded in [`docs/site-notes.md`](docs/site-notes.md).
 

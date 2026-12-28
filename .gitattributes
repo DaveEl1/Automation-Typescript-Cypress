@@ -1,0 +1,2 @@
+# Check files out with LF on every platform; Prettier rejects CRLF.
+* text=auto eol=lf
