@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/DaveEl1/Automation-Typescript-Cypress/actions/workflows/ci.yml/badge.svg)](https://github.com/DaveEl1/Automation-Typescript-Cypress/actions/workflows/ci.yml)
 
-A Cypress + TypeScript end-to-end test framework for **Reach Catalog**, a small single-page app served locally at `http://localhost:5173/`.
+A Cypress + TypeScript end-to-end test framework for **React Automation Example**, a small single-page app served locally at `http://localhost:5173/`.
 
 The point of the project is the framework design as much as the tests themselves: a modular, layered structure where test specs describe user journeys and never touch selectors or raw Cypress commands directly.
 
@@ -77,7 +77,7 @@ cypress.config.ts      baseUrl, viewport, timeouts
 ## Prerequisites
 
 - **Node.js 22 or 24 LTS** (required by Cypress 16)
-- **The Reach Catalog app running at `http://localhost:5173/`.** The app is not part of this repository; start it separately before running any tests.
+- **The React Automation Example app running at `http://localhost:5173/`.** The app is not part of this repository; start it separately before running any tests.
 - **Google Chrome.** The npm test scripts run in Chrome (`--browser chrome`). To use another browser, see [Running the tests](#running-the-tests).
 
 ## Setup
@@ -93,7 +93,7 @@ npx cypress verify
 
 ## Running the tests
 
-Make sure Reach Catalog is running at `http://localhost:5173/` first.
+Make sure React Automation Example is running at `http://localhost:5173/` first.
 
 | Task                                | Command                                     |
 | ----------------------------------- | ------------------------------------------- |
@@ -132,7 +132,7 @@ The app under test comes from [React-Automation-Example](https://github.com/Dave
 
 ## Troubleshooting
 
-- **`cy.visit()` fails to connect:** the Reach Catalog dev server isn't running at the configured `baseUrl`.
+- **`cy.visit()` fails to connect:** the React Automation Example dev server isn't running at the configured `baseUrl`.
 - **"Browser not found":** install Chrome, or run `npx cypress run` with a different `--browser` (e.g. `edge`, `firefox`, or `electron`, which is bundled with Cypress). `npx cypress info` lists the browsers Cypress can see.
 - **Cypress binary missing or corrupt:** run `npx cypress install`, or `npx cypress cache prune` and then `npm ci` again.
 

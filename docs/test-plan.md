@@ -1,4 +1,4 @@
-# Test Plan — Reach Catalog (http://localhost:5173/)
+# Test Plan — React Automation Example (http://localhost:5173/)
 
 Scope: the four client-side sections only — Home, Products, Forms, UI Elements. See `docs/site-notes.md` for locators and observed behavior.
 

@@ -1,4 +1,4 @@
-# Site Notes — Reach Catalog (http://localhost:5173/)
+# Site Notes — React Automation Example (http://localhost:5173/)
 
 Local SPA with four client-side sections, reachable via the top nav bar. Verified by probing the live site on 2026-09-19; selection controls re-verified against the live DOM on 2026-10-09.
 

@@ -1,6 +1,6 @@
-# Plan — Cypress + TypeScript Automation Framework (Reach Catalog)
+# Plan — Cypress + TypeScript Automation Framework (React Automation Example)
 
-Goal: a modular, reusable E2E test framework for the local SPA "Reach Catalog" at `http://localhost:5173/`, built with **Cypress** and **TypeScript**, mirroring the structure of the C#/Playwright reference project in `C:\Dev\automation` (same layering: locators / actions / actors / validators / coordinators, one file per page or action).
+Goal: a modular, reusable E2E test framework for the local SPA "React Automation Example" at `http://localhost:5173/`, built with **Cypress** and **TypeScript**, mirroring the structure of the C#/Playwright reference project in `C:\Dev\automation` (same layering: locators / actions / actors / validators / coordinators, one file per page or action).
 
 Scope: only the four client-side sections — Home, Products, Forms, UI Elements. Test cases and phasing follow `docs/test-plan.md`.
 
@@ -64,7 +64,7 @@ Automation-Cypress/
 ## Prerequisites
 
 - Node 22 or 24 LTS, npm available on PATH.
-- Reach Catalog dev server running at `http://localhost:5173/` (start it before running any spec).
+- React Automation Example dev server running at `http://localhost:5173/` (start it before running any spec).
 
 ---
 

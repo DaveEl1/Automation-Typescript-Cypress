@@ -1,7 +1,7 @@
 {
   "name": "automation-cypress",
   "version": "1.0.0",
-  "description": "Cypress + TypeScript E2E test framework for the Reach Catalog SPA (http://localhost:5173/)",
+  "description": "Cypress + TypeScript E2E test framework for the React Automation Example SPA (http://localhost:5173/)",
   "private": true,
   "scripts": {
     "test": "cypress run --browser chrome",
