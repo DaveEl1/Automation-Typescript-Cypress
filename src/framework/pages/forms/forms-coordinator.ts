@@ -1,5 +1,4 @@
 import { BaseCoordinator } from '../../base/base-coordinator';
-import type { ValidationResult } from '../../base/validation-result';
 import {
   FormsActor,
   type NotificationChannel,
@@ -360,11 +359,5 @@ export class FormsCoordinator extends BaseCoordinator<FormsPage> {
     const expected =
       parts.length > 0 ? `Showing products ${parts.join(', ')}.` : 'Showing all products.';
     this.expectValid(this.validator.searchResultShows(expected));
-  }
-
-  private expectValid(result: Cypress.Chainable<ValidationResult>): void {
-    result.should((value) => {
-      expect(value.passed, value.message).to.equal(true);
-    });
   }
 }

@@ -70,10 +70,10 @@ Validation-focused; all forms are `novalidate`, so expected messages come from a
 
 ### Phase 6 — Home & navigation
 
-| ID         | Scenario | Focus                                                  | Status  |
-| ---------- | -------- | ------------------------------------------------------ | ------- |
-| TC-HOME-01 | Nav bar  | Each nav button lands on the correct route and heading | pending |
-| TC-HOME-02 | CTA      | "Open product manager" navigates to `/products`        | pending |
+| ID         | Scenario | Focus                                                                                               | Status          |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------- | --------------- |
+| TC-HOME-01 | Nav bar  | Each nav button (and the brand) shows the correct heading and is marked current; no route to assert | done 2026-12-28 |
+| TC-HOME-02 | CTA      | "Open product manager" shows the Products section                                                   | done 2026-12-28 |
 
 ### Phase 7 — UI Elements: remaining blocks
 

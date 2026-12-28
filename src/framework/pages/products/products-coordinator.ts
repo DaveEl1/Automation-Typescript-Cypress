@@ -1,5 +1,4 @@
 import { BaseCoordinator } from '../../base/base-coordinator';
-import type { ValidationResult } from '../../base/validation-result';
 import { ProductsActor, SEED_PRODUCTS, type ProductDetails } from './products-actor';
 import type { ProductsPage } from './products-page';
 import { PRODUCT_MESSAGES, ProductsValidator } from './products-validator';
@@ -174,11 +173,5 @@ export class ProductsCoordinator extends BaseCoordinator<ProductsPage> {
     this.actor.setApiErrors(false);
     this.actor.retryLoading();
     this.actor.waitForProductsToLoad();
-  }
-
-  private expectValid(result: Cypress.Chainable<ValidationResult>): void {
-    result.should((value) => {
-      expect(value.passed, value.message).to.equal(true);
-    });
   }
 }

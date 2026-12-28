@@ -6,7 +6,7 @@ Local SPA with four client-side sections, reachable via the top nav bar. Verifie
 
 ## Shared chrome (all pages)
 
-Nav buttons — each has a `data-testid`:
+Nav buttons — each has a `data-testid`. The paths below are section names only: the URL stays at `/` and no history entry is added (re-probed 2026-12-28). The section being shown is identified by its single `h1` and by `aria-current="page"` (plus class `active`) on its nav button; the brand button is never marked.
 
 | Button                                       | `data-testid`     | Navigates to   |
 | -------------------------------------------- | ----------------- | -------------- |
@@ -19,7 +19,7 @@ Nav buttons — each has a `data-testid`:
 ## Home (`/`)
 
 - `h1.hero-title` — "React Automation Example" (was "Reach Catalog" until the app renamed its brand; observed 2026-11-03, page title "React Automation Example — Product CRUD demo").
-- CTA: `button.btn-primary[data-testid=home-browse-products]` "Open product manager" → navigates to `/products`.
+- CTA: `button.btn-primary[data-testid=home-browse-products]` "Open product manager" → shows the Products section (URL unchanged).
 - Feature grid with 4 cards (Read / Create / Update / Delete) describing the Products section. No interactive elements beyond nav + CTA.
 
 ## Products (`/products`)

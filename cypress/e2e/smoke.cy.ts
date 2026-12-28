@@ -1,9 +1,9 @@
-describe('Reach Catalog — smoke', () => {
-  beforeEach(() => {
-    cy.visit('/');
-  });
+import '@testing-library/cypress/add-commands';
+import { HomeCoordinator } from '../../src/framework/pages/home/home-coordinator';
+import { HomePage } from '../../src/framework/pages/home/home-page';
 
+describe('React Automation Example — smoke', () => {
   it('Should show the home heading When the site loads', () => {
-    cy.get('h1.hero-title').should('be.visible').and('have.text', 'React Automation Example');
+    new HomeCoordinator(new HomePage()).verifyHomeLoads();
   });
 });

@@ -1,5 +1,4 @@
 import { BaseCoordinator } from '../../base/base-coordinator';
-import type { ValidationResult } from '../../base/validation-result';
 import {
   COUNTRY_OPTIONS,
   PAGINATION_PAGE_COUNT,
@@ -344,11 +343,5 @@ export class UiElementsCoordinator extends BaseCoordinator<UiElementsPage> {
       this.actor.rateStars(rating);
       this.expectValid(this.validator.starRatingShows(rating));
     }
-  }
-
-  private expectValid(result: Cypress.Chainable<ValidationResult>): void {
-    result.should((value) => {
-      expect(value.passed, value.message).to.equal(true);
-    });
   }
 }

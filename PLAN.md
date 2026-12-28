@@ -33,12 +33,14 @@ Automation-Cypress/
       ui-elements/           # locators / page / actor / validator / coordinator (one file each)
       products/              # same five files
       forms/                 # same five files
+      home/                  # same five files
   cypress/
     e2e/                     # ≈ tests/QaPracticeHub.Tests — one spec per section
       smoke.cy.ts
       ui-elements.cy.ts
       product.cy.ts
       form.cy.ts
+      home.cy.ts
     support/
       e2e.ts                 # global setup (fixtures, retries)
       commands.ts            # thin custom commands only; raw actions stay in framework/actions
@@ -161,10 +163,12 @@ Validation-focused; all forms are `novalidate`, so expected messages must be cap
 
 ## Phase 6 — Home & navigation
 
-1. [ ] Reuse shared nav locators from `BaseLocators`; small home coordinator (or extend an existing page) for CTA
-2. [ ] `cypress/e2e/home.cy.ts`:
-   - [ ] TC-HOME-01 Nav bar: each nav button lands on the correct route and heading
-   - [ ] TC-HOME-02 CTA: "Open product manager" navigates to `/products`
+1. [x] Home stack in `src/framework/pages/home/` (five files), reusing `sectionNavButton` from `BaseLocators`
+2. [x] `cypress/e2e/home.cy.ts`:
+   - [x] TC-HOME-01 Nav bar: each nav button (and the brand) shows the correct section heading and is marked current. The site has no router, so there is no route to assert
+   - [x] TC-HOME-02 CTA: "Open product manager" shows the Products section
+3. [x] Move `smoke.cy.ts` onto the home coordinator; rename its title to the current app brand
+4. [x] Move the `expectValid` helper, duplicated in every coordinator, up to `BaseCoordinator`
 
 **Verify:** full suite green — `npm run test` (all specs) + `npm run typecheck && npm run lint`.
 
@@ -220,5 +224,5 @@ Covers TC-UIE-10..23 from `docs/test-plan.md`. No dependency on Phases 5–6; ca
 - Phase 3: complete (2026-10-09) — selection controls (dropdown/slider/toggle/date picker) + composite widgets (text area/file upload) implemented and verified against the live DOM; `ui-elements.cy.ts` covers TC-UIE-04..09 (17 tests total in spec, 18 with smoke, all green); color picker/time picker absent from the page, range input = slider (recorded in site-notes + test-plan). New actions: `set-value`, `attach-file`, `clear-field`, `element-exists`; `setChecked` gained `{ force: true }` for the CSS-hidden switch
 - Phase 4: complete (2026-10-09) — forms stack (`src/framework/pages/forms/`, 5 files, 31 verify methods) + `form.cy.ts` covering TC-FRM-01..08 (8 tests); 32 observed messages probed and recorded in site-notes; full suite 26/26 green
 - Phase 5: complete (2026-11-03) — products stack (`src/framework/pages/products/`, 5 files) + `product.cy.ts` covering TC-PRD-01..05 (14 tests); Products site-notes rewritten from a live probe; full suite 63/63 green
-- Phase 6: pending
+- Phase 6: complete (2026-12-28) — home stack (`src/framework/pages/home/`, 5 files) + `home.cy.ts` covering TC-HOME-01/02 (6 tests); smoke spec moved onto the home coordinator; `expectValid` moved to `BaseCoordinator`. Full suite 69/69 green in Electron; Chrome not verified, because Cypress 16.1.1 crashes on startup with Chrome 159 (`* is not a valid URL`)
 - Phase 7: complete (2026-11-03) — remaining UI Elements blocks (TC-UIE-10..23) probed against the live DOM; site-notes UI Elements section rewritten from the probe. Batch 7a done (2026-11-03): TC-UIE-10..14, 8 new tests (`ui-elements.cy.ts` 25 passing); new action `read-texts`. Batch 7b done (2026-11-03): TC-UIE-15..18, 7 new tests (`ui-elements.cy.ts` 32 passing, full suite 41/41); new action `read-attributes`. Batch 7c done (2026-11-03): TC-UIE-19..23, 8 new tests (`ui-elements.cy.ts` 40 passing, full suite 49/49); new actions `hover`, `focus`, `press-key`, `click` position, `waitForText` / `waitForAbsent`
