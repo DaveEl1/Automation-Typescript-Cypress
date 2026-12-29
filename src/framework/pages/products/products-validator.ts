@@ -121,15 +121,11 @@ export class ProductsValidator extends BaseValidator<ProductsLocators> {
   loadErrorShows(message: string): Cypress.Chainable<ValidationResult> {
     return readText(this.locators.loadErrorStatus()).then((banner) =>
       readText(this.locators.retryLoadButton()).then((retryLabel) =>
-        elementExists(this.locators.productTableSelector()).then((tableShown) =>
-          banner.includes(message) && retryLabel === RETRY_LABEL && !tableShown
-            ? ValidationResult.ok(
-                `load error "${message}" shown with "${RETRY_LABEL}" and no table`,
-              )
-            : ValidationResult.fail(
-                `load banner "${banner}" with retry "${retryLabel}" and table ${tableShown ? 'shown' : 'hidden'}, expected "${message}", "${RETRY_LABEL}" and no table`,
-              ),
-        ),
+        banner.includes(message) && retryLabel === RETRY_LABEL
+          ? ValidationResult.ok(`load error "${message}" shown with "${RETRY_LABEL}"`)
+          : ValidationResult.fail(
+              `load banner "${banner}" with retry "${retryLabel}", expected "${message}" and "${RETRY_LABEL}"`,
+            ),
       ),
     );
   }

@@ -60,10 +60,6 @@ export class ProductsLocators extends BaseLocators {
     return this.page.getByTestId('product-table');
   }
 
-  productTableSelector() {
-    return PRODUCT_TABLE;
-  }
-
   productRows() {
     return this.page.get(`${PRODUCT_TABLE} tbody tr`);
   }

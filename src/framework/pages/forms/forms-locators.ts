@@ -1,15 +1,6 @@
 import { BaseLocators } from '../../base/base-locators';
-import type { Element } from '../../base/i-page';
 
 export class FormsLocators extends BaseLocators {
-  private section(heading: string): Element {
-    return this.page.getByRole('heading', heading).parent();
-  }
-
-  private resultWithin(heading: string): Element {
-    return this.section(heading).find('[data-testid="ui-alert"]');
-  }
-
   signInEmail() {
     return this.page.get('#login-email');
   }
@@ -27,7 +18,7 @@ export class FormsLocators extends BaseLocators {
   }
 
   signInResult() {
-    return this.resultWithin('Sign in');
+    return this.page.getByTestId('login-result');
   }
 
   registrationName() {
@@ -75,7 +66,7 @@ export class FormsLocators extends BaseLocators {
   }
 
   contactResult() {
-    return this.resultWithin('Contact us');
+    return this.page.getByTestId('contact-result');
   }
 
   subscriptionEmail() {
@@ -111,7 +102,7 @@ export class FormsLocators extends BaseLocators {
   }
 
   paymentResult() {
-    return this.resultWithin('Card payment');
+    return this.page.getByTestId('payment-result');
   }
 
   surveyRating(value: number) {

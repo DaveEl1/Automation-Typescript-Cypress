@@ -6,7 +6,7 @@ import type { HomeLocators, SiteSection } from './home-locators';
 
 export class HomeValidator extends BaseValidator<HomeLocators> {
   /**
-   * The site has no router (the URL stays at "/"), so the section being shown is identified by
+   * Checks the page rather than the URL: the section being shown is identified by
    * its heading and by its nav button being the only one marked as current.
    */
   sectionShown(section: SiteSection): Cypress.Chainable<ValidationResult> {

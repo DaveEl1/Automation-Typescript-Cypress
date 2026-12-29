@@ -38,8 +38,13 @@ export const SEED_PRODUCTS: readonly ProductDetails[] = [
 ];
 
 export class ProductsActor extends BaseActor<ProductsLocators> {
+  /**
+   * A failed reload keeps the last loaded table on screen, so the table alone does not prove
+   * success. Check it first: the error banner is also absent while the reload is still running.
+   */
   waitForProductsToLoad(): void {
     waitForVisible(this.locators.productTable());
+    waitForAbsent(this.locators.loadErrorStatus());
   }
 
   fillProductForm(details: Partial<ProductDetails>): void {

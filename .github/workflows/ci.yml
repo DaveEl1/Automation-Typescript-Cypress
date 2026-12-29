@@ -21,7 +21,7 @@ env:
   # The app under test lives in its own repository. It is pinned to a commit so that a red build
   # is never caused by an unannounced app change; update the commit deliberately.
   APP_REPOSITORY: DaveEl1/React-Automation-Example
-  APP_COMMIT: 0f7bfcfb131a2dbc533b356947464e17f1216c10
+  APP_COMMIT: eed60ed2585580dec167f3c5259593581116ca0d
 
 jobs:
   checks:

@@ -111,9 +111,11 @@ export class ProductsCoordinator extends BaseCoordinator<ProductsPage> {
     this.actor.setApiErrors(true);
     this.actor.waitForLoadError();
     this.expectValid(this.validator.loadErrorShows(PRODUCT_MESSAGES.apiFailure));
+    this.expectValid(this.validator.productCountIs(SEED_PRODUCTS.length));
     this.actor.retryLoading();
     this.actor.waitForLoadError();
     this.expectValid(this.validator.loadErrorShows(PRODUCT_MESSAGES.apiFailure));
+    this.expectValid(this.validator.productCountIs(SEED_PRODUCTS.length));
     this.recoverFromApiErrors();
     this.expectValid(this.validator.productCountIs(SEED_PRODUCTS.length));
   }
